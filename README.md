@@ -7,11 +7,22 @@ settings, and environment reports. Mirrors the layout of `~/.claude/`.
 
 ```bash
 git clone https://github.com/mlk604mlk-star/claude-config.git
-cp -rn claude-config/{CLAUDE.md,settings.json,MANIFEST.md,agents,skills,projects} ~/.claude/
+bash claude-config/scripts/install.sh
 ```
 
+`install.sh` copies everything into `~/.claude/` and backs up any file it replaces to
+`~/.claude/backups/<UTC timestamp>/`.
+
+### Automatic install in every new cloud session
+The Default cloud environment's setup script runs, on each new session:
+
+```bash
+git clone -q --depth 1 https://github.com/mlk604mlk-star/claude-config.git /tmp/claude-config && bash /tmp/claude-config/scripts/install.sh
+```
+
+So any change pushed to this repo is picked up by the next new chat.
+
 Start a new Claude Code session afterwards; agents and skills load at session start.
-`cp -n` will not overwrite an existing `~/.claude/CLAUDE.md` or `settings.json`; merge those by hand.
 
 See `CLAUDE.md` for how the agents and skills fit together.
 

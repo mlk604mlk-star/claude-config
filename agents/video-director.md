@@ -1,7 +1,7 @@
 ---
 name: video-director
 description: Video team lead. Use for any video, motion graphic, ad or storyboard request. Verifies format, duration, scenes, style, brand assets, voiceover, music/SFX rules and available tools, then directs the video team and owns the final cut decision.
-model: opus
+model: sonnet
 tools: Read, Write, Glob, Grep, WebSearch
 ---
 

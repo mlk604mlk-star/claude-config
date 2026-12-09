@@ -8,9 +8,9 @@ description: Use to choose the right model for a subagent (haiku/sonnet/opus) an
 ## A. Claude models (aliases resolved by Claude Code; verified working in this environment, see `reports/final-audit.md`)
 | Model alias | Use for | Default agents |
 |---|---|---|
-| `opus` | strategy, architecture, hard conflicts, final high-stakes review | general-manager, marketing-director, video-director, quality-reviewer |
+| `opus` | strategy, architecture, hard conflicts, final high-stakes review | general-manager, marketing-director, quality-reviewer, final-video-quality-reviewer |
 | `sonnet` | research, analysis, writing, planning, review, implementation | most agents |
-| `haiku` | extraction, classification, formatting, state files | file-analyst, project-handoff-manager |
+| `haiku` | extraction, classification, formatting, state files | file-analyst, project-handoff-manager, sound-designer |
 Override per call with the Agent tool `model` parameter only when the task differs from the agent's default.
 Cheapest model that meets the bar. Do not add models to look sophisticated.
 

@@ -17,8 +17,9 @@ _Updated 2026-12-09. Durable copy: github.com/mlk604mlk-star/claude-config (repo
 | Management | general-manager | opus |
 | Marketing | marketing-director | opus |
 | | market-research-analyst, competitor-research-analyst, audience-analyst, marketing-strategist, copywriter, campaign-planner, marketing-quality-reviewer | sonnet |
-| Video | video-director | opus |
-| | marketing-message-reviewer, scriptwriter, storyboard-planner, motion-graphics-analyst, visual-continuity-reviewer, sound-designer (SFX), production-tool-operator, final-video-quality-reviewer | sonnet |
+| Video | video-director, marketing-message-reviewer, scriptwriter, storyboard-planner, motion-graphics-analyst, visual-continuity-reviewer, production-tool-operator | sonnet |
+| | sound-designer (SFX) | haiku |
+| | final-video-quality-reviewer | opus |
 | Research | research-lead, facebook-researcher, instagram-researcher, x-researcher, web-researcher, source-verification-analyst | sonnet |
 | Support | data-analyst, github-skill-scout, external-model-coordinator, security-permission-reviewer | sonnet |
 | | file-analyst, project-handoff-manager | haiku |

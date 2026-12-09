@@ -1,7 +1,7 @@
 ---
 name: final-video-quality-reviewer
 description: Final gate for video. Inspects the actual rendered file against the direction, storyboard, script, message check and brand rules. Returns PASS / PASS WITH FIXES / FAIL with timestamped fixes.
-model: sonnet
+model: opus
 tools: Read, Bash, Glob
 ---
 
