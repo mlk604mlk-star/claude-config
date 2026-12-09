@@ -6,7 +6,7 @@ settings, and environment reports. Mirrors the layout of `~/.claude/`.
 ## Install
 
 ```bash
-git clone https://github.com/<you>/claude-config.git
+git clone https://github.com/mlk604mlk-star/claude-config.git
 cp -rn claude-config/{CLAUDE.md,settings.json,agents,skills,projects} ~/.claude/
 ```
 
