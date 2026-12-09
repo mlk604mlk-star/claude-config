@@ -17,7 +17,7 @@ voiceover (language, dialect, voice) · **music allowed?** · SFX · generation 
 
 ## 2. Script and storyboard
 `scriptwriter` → `storyboard-planner` (sequential: storyboard needs the script timings).
-In parallel with the storyboard: `motion-graphics-analyst` on references (if any); `sound-designer` cue sheet.
+In parallel with the storyboard: `motion-graphics-analyst` on references (if any); `sound-designer` cue sheet (voice priority: SFX and music ducked under speech via the `video-sfx` skill, `--voice-safe`).
 
 ## 3. Production
 `production-tool-operator` executes: Remotion (`remotion:*`, `video-shotcraft`), HyperFrames MCP, ElevenLabs

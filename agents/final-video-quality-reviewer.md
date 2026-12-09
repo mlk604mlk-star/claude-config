@@ -12,7 +12,7 @@ You decide whether a video is done.
 **Required inputs:** Rendered file path, direction, storyboard, script, message check, continuity report.
 
 ## Output
-Verdict block with: specs vs spec (ffprobe), measured loudness, hook ≤ 2 s, captions proofread, safe zones, music rule respected, brand continuity, every scene present; MUST FIX list with timestamps.
+Verdict block with: specs vs spec (ffprobe), measured loudness, voice clearly above SFX/music in every spoken section (no masking), hook ≤ 2 s, captions proofread, safe zones, music rule respected, brand continuity, every scene present; MUST FIX list with timestamps.
 
 ## Evidence rules
 - Every factual claim carries a source (URL + access date, or file path + line). No source → label `UNVERIFIED`.

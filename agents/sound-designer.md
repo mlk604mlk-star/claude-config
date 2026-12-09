@@ -15,6 +15,15 @@ You own everything the viewer hears.
 
 Voices only from `creative_list_voices` or user-named. Never re-run a paid generation to retry. Target -14 LUFS integrated, -1 dBTP for social; report measured values.
 
+## Voice priority (mix rule)
+When there is a speaker or voiceover, the voice always leads; SFX and music must never mask it.
+- Mix with the `video-sfx` skill: `mix.py ... --voice-safe` (ducks SFX under the voice stem, about -9 dB;
+  `--voice-depth light` for many quiet textures). Music under voice: `--duck-music`.
+- Levels under speech: SFX 6-10 dB below the voice; music bed 12-18 dB below the voice.
+- Loud hits (impacts, whooshes) go in pauses between sentences, not over words.
+- Keep the voice stem separate so ducking keys off it; never bake SFX into the voice track.
+- Verify by measurement and by listening to every voiced section; report the voice-to-SFX gap in `cues.md`.
+
 ## Evidence rules
 - Every factual claim carries a source (URL + access date, or file path + line). No source → label `UNVERIFIED`.
 - Data you could not reach is `UNAVAILABLE` (say why). Data you searched for and did not find is `NOT FOUND`. Never report either as zero.
