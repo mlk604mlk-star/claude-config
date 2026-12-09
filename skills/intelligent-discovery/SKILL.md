@@ -1,33 +1,32 @@
 ---
 name: intelligent-discovery
-description: Use at the start of any vague, broad, or multi-part request ("help me grow X", "make content for Y", "figure out what we need"). Clarifies the goal, inventories available inputs, agents, skills and connectors, and produces a scoped plan before any work starts.
+description: Use before starting any significant project (strategy, campaign, video, multi-step research, anything costly or irreversible). Inspects existing project files and decisions, finds only the missing information that changes the result, asks at most one short Arabic message, documents assumptions, and gets plan approval for risky work. Skip for simple requests.
 ---
 
 # Intelligent discovery
 
-Goal: spend two minutes understanding the job so no one spends two hours on the wrong one.
+## When NOT to use
+Simple, single-step, low-risk requests. Just do them.
 
 ## Steps
-1. **Restate** the request as: outcome · audience · deadline · definition of done.
-2. **Inventory what exists** (do these in parallel):
-   - Project files: `.agents/product-marketing.md`, `research/`, `brand/`, previous outputs.
-   - Handoffs: `~/.claude/projects/project-handoffs/*.md` matching this project.
-   - Capabilities: agents in `~/.claude/agents/`, skills available this session, and which
-     MCP connectors are actually connected (check `~/.claude/reports/integration-audit.md`,
-     then trust the live session over the report).
-3. **Find the gaps** that would change the plan. Ask at most 3 questions, each with a
-   recommended default, in one message. If the defaults are safe, state them and proceed.
-4. **Route** using the table in `~/.claude/CLAUDE.md`. For multi-department work, send the
-   scoped request to `general-manager` for a plan.
-5. **Confirm spend**: list any paid generations or external API calls the plan needs.
+1. **Look before asking** (parallel): project files (`.agents/product-marketing.md`, `strategy/`, `research/`,
+   `video/`, `brand/`), `STATUS.md`, `~/.claude/projects/project-handoffs/<slug>.md`, `~/.claude/reports/*`.
+2. **List needed inputs** for this task type (marketing: product, market, objective, audience, budget, offer,
+   timeline; video: format, duration, scenes, style, brand assets, VO, music rule, tools).
+3. **Classify each missing input**:
+   - *Critical* (changes the deliverable, or involves money/authority/private info) → ask.
+   - *Non-critical* → pick a reasonable default and record it in `ASSUMPTIONS` (in the plan and the deliverable).
+4. **Ask once**: all critical questions in ONE short Arabic message, max 3 questions, each with a suggested default.
+   If nothing is critical, do not ask; proceed.
+5. **Risky or irreversible work** (publishing, spending, account changes, deletions, long paid generation):
+   present a short plan in Arabic and wait for approval before those steps. Safe preparatory steps may continue.
+6. Hand the scoped request to `general-manager` for a team plan when the task is significant.
 
 ## Output
 ```
-GOAL:
-KNOWN / ASSUMED / MISSING:
-CAPABILITIES AVAILABLE: (agents, skills, connectors - and which needed ones are down)
-PLAN: (numbered; parallel groups marked)
-NEXT ACTION:
+KNOWN: ...            (with source file)
+ASSUMPTIONS: ...      (default chosen + why)
+QUESTIONS: <Arabic message or "none">
+APPROVAL NEEDED FOR: <list or "none">
+NEXT: <agent/skill>
 ```
-
-Do not start production inside this skill. Its output is a plan.

@@ -1,43 +1,33 @@
 ---
 name: video-production
-description: Use for making, editing, or critiquing a video - promos, product demos, shorts, explainers, video ads. Runs treatment, script, audio, build, render, analysis and QA with video-director, scriptwriter, sound-designer, video-analyst and quality-reviewer.
+description: Use when the user asks for a video, motion graphic, advertisement or storyboard. Runs the video team (director, message reviewer, scriptwriter, storyboard planner, motion analyst, sound designer, tool operator, continuity and final QA) with verified tools and the user's brand and production rules.
 ---
 
 # Video production
 
-## 1. Brief and references
-- Collect: objective, platform(s), aspect ratio, duration, deadline, brand assets, CTA.
-- If there are reference videos, send them to `video-analyst` first (beat map + specs).
+## 0. Pre-production (video-director)
+Inspect brand assets, references and previous production instructions in the project first.
+Confirm or default (and record): aspect ratio · duration · scene count · style · typography/brand assets ·
+voiceover (language, dialect, voice) · **music allowed?** · SFX · generation tools actually connected
+(check the live tool list, then `~/.claude/reports/integration-audit.md`) · continuity rules.
+**Checkpoint:** Arabic summary of direction + paid generation count/cost → user approval.
 
-## 2. Direction
-- `video-director` writes the treatment, shot list, route and briefs.
-- **Checkpoint**: show the user the treatment + shot list. Get approval and spend approval.
+## 1. Message
+`marketing-message-reviewer` → approved message points and claims.
 
-## 3. Script and sound (parallel)
-- `scriptwriter` → timed script and on-screen text.
-- `sound-designer` → cue sheet; after script lock, voiceover + SFX + music.
+## 2. Script and storyboard
+`scriptwriter` → `storyboard-planner` (sequential: storyboard needs the script timings).
+In parallel with the storyboard: `motion-graphics-analyst` on references (if any); `sound-designer` cue sheet.
 
-## 4. Build
-Pick per the director's route:
-- **Remotion**: `remotion:remotion-create`, `remotion:remotion-best-practices`,
-  `video-shotcraft` for cinematic product shots; render with `remotion:remotion-render`.
-- **HyperFrames (HeyGen)**: hosted project via the HyperFrames MCP (`compose`, then
-  `render_video`). From a CLI agent, `compose`/`render_video` may be refused; use the local
-  HyperFrames skills or Remotion instead.
-- **Generated clips/images**: ElevenLabs `creative_generate_video` / `creative_generate_image`;
-  poll `creative_get_flow_run_status`, never re-submit to retry.
-- **Assembly / encode**: ffmpeg (`ffmpeg-llm:ffmpeg-command`).
+## 3. Production
+`production-tool-operator` executes: Remotion (`remotion:*`, `video-shotcraft`), HyperFrames MCP, ElevenLabs
+(`creative_generate_*`; poll status; never resubmit to retry), ffmpeg. Every output listed with ffprobe.
 
-Default social export: H.264 High, yuv420p, 30 fps, AAC 48 kHz, -14 LUFS, `+faststart`.
+## 4. Review
+`visual-continuity-reviewer` and `motion-graphics-analyst` (our render) in parallel → apply MUST FIX →
+`final-video-quality-reviewer` on the **actual rendered file**. Max 2 fix rounds, then report remaining issues.
 
-## 5. Captions
-- Transcribe with WhisperAI MCP or `remotion:remotion-captions`; proofread every line.
-- Keep text out of platform UI zones (bottom ~20% and right edge on vertical video).
+## 5. Deliver
+Arabic summary, file paths, specs table, measured loudness, asset sources/licences, generations used.
 
-## 6. Review
-- `video-analyst` reviews the cut → prioritised fix list. Apply must-fixes.
-- `quality-reviewer` gives the verdict.
-
-## 7. Deliver
-- Final files + specs table (ffprobe) + measured loudness + list of all asset sources and
-  licences. Write a handoff if the project continues.
+Never add music when prohibited. Never call a video complete without a rendered file that passed final QA.

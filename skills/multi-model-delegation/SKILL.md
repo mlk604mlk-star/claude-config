@@ -1,33 +1,37 @@
 ---
 name: multi-model-delegation
-description: Use to get a second opinion on high-stakes work, or to route work to the right model tier. Covers choosing Opus/Sonnet/Haiku for subagents and, with user approval, sending a sanitised artifact to an external model via external-model-reviewer.
+description: Use to choose the right model for a subagent (haiku/sonnet/opus) and to delegate a task to an external AI provider (Google Gemini now; OpenAI GPT/Codex when enabled) for an independent, advisory opinion that Claude then verifies and synthesises.
 ---
 
-# Multi-model delegation
+# Model routing and external delegation
 
-## A. Pick the Claude tier per subagent
-| Work | Model |
-|---|---|
-| Strategy, creative direction, final review, ambiguous judgement | opus |
-| Research, drafting, analysis with a clear brief | sonnet |
-| Bulk extraction, classification, formatting, simple lookups | haiku |
+## A. Claude models (aliases resolved by Claude Code; verified working in this environment, see `reports/final-audit.md`)
+| Model alias | Use for | Default agents |
+|---|---|---|
+| `opus` | strategy, architecture, hard conflicts, final high-stakes review | general-manager, marketing-director, video-director, quality-reviewer |
+| `sonnet` | research, analysis, writing, planning, review, implementation | most agents |
+| `haiku` | extraction, classification, formatting, state files | file-analyst, project-handoff-manager |
+Override per call with the Agent tool `model` parameter only when the task differs from the agent's default.
+Cheapest model that meets the bar. Do not add models to look sophisticated.
 
-Agent files set a default `model:`; override per call only when the task differs.
-Run independent briefs in parallel.
+## B. External providers (advisory only)
+| Provider | Status here | Good for |
+|---|---|---|
+| Google Gemini (API) | ✅ connected (key in environment network secret); default model `gemini-3.5-flash-lite` | very long documents, independent second opinion, alternative research angle |
+| OpenAI GPT / Codex | **blocked** by network policy; no key | independent code/reasoning review |
+Live status and enabling steps: `~/.claude/reports/external-models.md`.
 
-## B. Internal multi-perspective (free)
-- Two independent reviews: launch `quality-reviewer` twice with different focus
-  (e.g. "accuracy and claims" vs "clarity and persuasion"), then merge.
-- `marketing-council` skill for strategy disagreements.
+## C. Workflow
+1. Main session writes a precise brief (goal, context files, question, output format).
+2. `external-model-coordinator` sanitises context (no personal data, secrets, client confidential data),
+   picks provider/model, makes ONE call via `scripts/ask-gemini.sh`, saves raw output.
+3. Output is **ADVISORY**. Claude reviews independently; `source-verification-analyst` checks important claims.
+4. Disagreements: factual → verify; strategic → general-manager decides on evidence; preference/money → user.
+5. Final answer by Claude, stating which provider contributed what.
 
-## C. External second opinion (paid, opt-in)
-1. Ask the user: which provider, and confirm the content may leave Claude.
-2. Make sure the provider's API key is stored as an environment network credential
-   (use `request_credential` in cloud sessions). Never take keys in chat.
-3. Strip personal data, client names, secrets.
-4. Launch `external-model-reviewer` with the artifact path, the brief, and the provider.
-5. Merge: agreed issues first, then external-only issues you accept, with reasons.
+Never let an external model execute commands or edit files here. Record provider and billing: Gemini API has
+a free tier with rate limits and paid tiers; OpenAI API is paid per token.
 
-## When not to bother
-Routine drafts, internal notes, anything easy to fix later. Use it for: public launches,
-legal-adjacent claims, pricing, large ad spend, production code paths.
+## D. Local machine option (not this cloud)
+On the user's own computer, the vetted choice is `mateusz-klatt/claude-delegator` (Apache-2.0, MCP) with
+Codex in **read-only sandbox** only. See `reports/external-models.md` for evaluation and exact steps.

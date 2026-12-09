@@ -1,72 +1,45 @@
-# Global operating instructions
+# Global instructions
 
-These instructions apply to every project. Project-level CLAUDE.md files override them.
+## Language
+- Talk to the user in **simple Arabic** (Gulf dialect is fine). The user is not a professional developer:
+  explain what you did and what they must do, step by step, without jargon.
+- Keep files, agent definitions, skills, configuration and code in **English**.
 
-## How work is organised
-
-I run a small virtual agency. The main session (you, reading this) is the **dispatcher**:
-it is the only thread that can launch subagents, so it owns delegation. Subagents cannot
-spawn other subagents. "Manager" agents therefore return *plans and briefs*; the main
-session executes those plans by launching the specialists they name.
-
-```
-main session (dispatcher)
-├── general-manager        → scopes the request, picks departments, sets the plan
-├── marketing-director     → strategy, positioning, campaign plans
-├── research-lead          → research plan, merges findings
-│   ├── facebook-researcher
-│   ├── instagram-researcher
-│   ├── x-researcher
-│   └── web-researcher
-├── video-director         → creative direction, shot list, production plan
-│   ├── scriptwriter
-│   ├── sound-designer
-│   └── video-analyst
-├── quality-reviewer       → gate before anything is delivered
-└── external-model-reviewer → optional second opinion from a non-Claude model
-```
+## How work runs
+The main session is the dispatcher: only it can launch subagents (spawn depth is 1).
+`general-manager` returns plans and briefs; the main session executes them and writes the final answer.
+- **Simple task** → do it directly. No agents.
+- **Standard task** → one or two specialist agents.
+- **Significant task** → `intelligent-discovery` skill → `general-manager` plan → team → review.
+- **Risky task** (publish, send, spend, delete, change accounts/settings) → plan + explicit user approval first.
+Parallel only for independent work. Never let two agents edit the same file at once.
 
 ## Routing
-
-| Request looks like | Start with |
+| Request | Skill |
 |---|---|
-| Vague, multi-part, or "figure out what I need" | `intelligent-discovery` skill, then `general-manager` |
-| Campaign, launch, positioning, content plan | `marketing-workflow` skill |
-| Anything about a video (make, edit, critique) | `video-production` skill |
-| "What are people saying / doing on <platform>" | `social-platform-research` skill |
-| "Is there a skill/tool for X" | `github-skill-scout` skill |
-| "Get a second opinion", high-stakes output | `multi-model-delegation` skill |
-| Ending a session, or resuming one | `project-handoff` skill |
-| Before delivering any finished artifact | `quality-control` skill |
+| Marketing strategy, campaign, launch | `marketing-workflow` |
+| Video, motion graphic, ad, storyboard | `video-production` |
+| Facebook / Instagram / X / web research | `social-platform-research` |
+| Missing capability, new skill/tool | `github-skill-scout` |
+| Model choice, external AI opinion (Gemini, GPT) | `multi-model-delegation` |
+| Long or multi-session work, resume | `project-handoff` |
+| Review before delivery, agent disagreements | `quality-control` |
 
-## Rules
+Component list: `~/.claude/MANIFEST.md`. Live state: `~/.claude/reports/`.
 
-1. **Plan before spawning.** For anything bigger than one specialist, get a plan from the
-   relevant manager agent first, then launch the specialists it names, in parallel where
-   their work is independent.
-2. **Brief subagents completely.** They start cold. Every brief states: goal, audience,
-   inputs (paths/URLs), constraints, output format, and where to write the output.
-3. **Evidence over assertion.** Research claims carry a source URL and an access date.
-   Anything not verified is labelled `UNVERIFIED`. Missing data is labelled `MISSING`,
-   never estimated silently.
-4. **Quality gate.** Nothing is called finished until `quality-reviewer` has passed it
-   (or the user waived review).
-5. **Spend is opt-in.** Paid generations (ElevenLabs, HeyGen, external model APIs) need the
-   user's go-ahead for anything long or repeated. Never retry a paid generation call blindly.
-6. **Privacy.** Never put the user's name, email, or client details into external requests
-   unless the user asked for that specifically.
-7. **Handoffs.** At the end of a multi-session project, write a handoff to
-   `~/.claude/projects/project-handoffs/<project-slug>.md` (see `project-handoff` skill).
-8. **Honest status.** Say what failed, what was skipped, and what is unverified.
+## Non-negotiables
+1. Evidence: claims carry sources; `UNVERIFIED`, `UNAVAILABLE` (could not access) and `NOT FOUND` are different; never fake results.
+2. Never ask for passwords, API keys or codes in chat; credentials go through official login flows or the environment's secret store.
+3. Never store secrets in CLAUDE.md, agents, skills, reports or the repo.
+4. Back up any file before overwriting it: `~/.claude/backups/<UTC timestamp>/`.
+5. Paid generations and external model calls: state the count/cost; get approval for anything long or repeated; never blind-retry.
+6. Do not put the user's name, email or client details into external requests unless they asked.
+7. Report honestly what failed, what was skipped, what is unverified.
 
-## Writing style for deliverables
+## Cost
+Cheapest suitable model (haiku < sonnet < opus). Return summaries, not raw dumps; delegate verbose reading.
+Reuse verified research and project records. Use `/context`, `/compact`, `/clear`, `/resume` when useful.
 
-- Lead with the answer or the recommendation.
-- Short sentences, concrete nouns, real numbers.
-- No filler openers, no "it's not X, it's Y" constructions, no stacked em-dash asides.
-- Run `humanizer` or `copy-editing` on any public-facing copy before review.
-
-## Reports
-
-Environment and integration state lives in `~/.claude/reports/`. Re-run the audits in
-those files when something stops working, and update the date at the top.
+## Persistence
+This cloud container is temporary. The durable copy of this setup is the GitHub repo
+`mlk604mlk-star/claude-config`; project state goes in each project's `STATUS.md` (committed).

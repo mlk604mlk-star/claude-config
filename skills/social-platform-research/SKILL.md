@@ -1,36 +1,20 @@
 ---
 name: social-platform-research
-description: Use to research what is working on Facebook, Instagram, X or the wider web for a topic, competitor, audience, or content format. Plans the research, runs platform researchers in parallel, and synthesises a sourced brief.
+description: Use for research on Facebook, Instagram, X and the public web about a topic, brand, competitor or audience. The research lead picks only the platforms that matter, researchers run in parallel with permitted public access, claims are verified, and blocked platforms are reported as UNAVAILABLE, never as zero results.
 ---
 
 # Social platform research
 
-## 1. Frame
-Write down: the decision this informs · subjects (brands, accounts, hashtags, keywords) ·
-platforms · date range (default: last 90 days) · what "working" means (engagement, ad
-longevity, comment sentiment, share of voice).
+1. **Frame**: decision informed · subjects · platforms that matter (justify each; skip the rest) · date range (default 90 days).
+2. **Check access** in `~/.claude/reports/social-platforms.md` and the live tool list. Current cloud state:
+   Facebook, Instagram, X are **blocked by the environment network policy**; researchers use search-engine
+   results, news, archives and third-party coverage, labelled secondary.
+3. **Plan**: `research-lead` mode A → briefs.
+4. **Run in parallel**: `facebook-researcher`, `instagram-researcher`, `x-researcher`, `web-researcher` (only those chosen).
+5. **Verify**: `source-verification-analyst` on the claims the conclusion depends on.
+6. **Synthesise**: `research-lead` mode B → `research/<topic>/SUMMARY.md`.
+7. **Report access** in the summary: platform · access route · status (OK / PARTIAL / UNAVAILABLE).
 
-## 2. Plan
-Ask `research-lead` (mode A) for briefs. Typical split:
-- `facebook-researcher`: pages, groups, Meta Ad Library.
-- `instagram-researcher`: Reels, carousels, hashtags, IG ads.
-- `x-researcher`: posts, threads, replies, communities.
-- `web-researcher`: Reddit, reviews, news, blogs, YouTube descriptions.
-
-## 3. Run
-Launch the researchers **in parallel** in one message. Each writes
-`research/<topic>/<platform>.md`.
-
-## 4. Access limits (state them in the brief)
-- Public data only. No logins, no scraping behind walls, no profiling private people.
-- Pages that block fetching get marked `BLOCKED` with the URL; researchers use search
-  results, archives and third-party coverage instead.
-- If a platform MCP connector is connected (e.g. Instagram), prefer it; check
-  `~/.claude/reports/integration-audit.md` and the live session.
-
-## 5. Synthesise
-`research-lead` (mode B) → `research/<topic>/SUMMARY.md` with findings, confidence,
-contradictions, gaps and implications.
-
-## 6. Check
-Spot-check 3 links from the summary yourself before passing it on.
+Rules: public permitted data only; no logins on the user's behalf, no bypassing access controls or rate limits,
+no profiling of private individuals. If an official integration is added later, verify it with a small query
+before claiming it works, and update the social-platforms report.

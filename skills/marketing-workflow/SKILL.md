@@ -1,49 +1,24 @@
 ---
 name: marketing-workflow
-description: Use to run a marketing project end to end - campaign, launch, positioning refresh, content program, or ad push. Sequences context, research, strategy, production, review and handoff across the agency agents and the installed marketing skills.
+description: Use when the user asks for a marketing strategy, campaign, launch, positioning or content plan. Runs discovery, research by the marketing and research agents, strategy options, director decision, campaign plan, copy, independent review and final Arabic delivery.
 ---
 
 # Marketing workflow
 
-## Stage 0 - Context
-- If `.agents/product-marketing.md` is missing or stale, run the `product-marketing` skill first.
-- Pull the latest handoff for this project, if any (`project-handoff` skill, resume mode).
+| Stage | Who | Output |
+|---|---|---|
+| 0 Discovery | `intelligent-discovery` skill | inputs, assumptions, questions (only critical) |
+| 1 Plan | `marketing-director` (decides team) | which analysts are needed; skip those not needed |
+| 2 Research (parallel) | `market-research-analyst`, `competitor-research-analyst`, `audience-analyst`; social via `social-platform-research` if the audience lives there | `research/<topic>/*.md` |
+| 3 Verify | `source-verification-analyst` on claims the strategy will rely on | verification table |
+| 4 Options | `marketing-strategist` | `strategy/<c>/options.md` |
+| 5 Decide | `marketing-director` | `strategy/<c>/STRATEGY.md` |
+| 6 Plan + copy (parallel) | `campaign-planner`; `copywriter` | `plan.md`, `assets/<c>/copy-*.md` |
+| 7 Review | `marketing-quality-reviewer` (+ optional external opinion via `multi-model-delegation`) | verdict; fix MUST FIX, max 2 rounds |
+| 8 Deliver | main session | Arabic summary + file paths; handoff if multi-session |
 
-## Stage 1 - Research (parallel)
-- Ask `research-lead` (mode A) for a research plan.
-- Launch the named researchers in parallel with its briefs.
-- Ask `research-lead` (mode B) to synthesise into `research/<topic>/SUMMARY.md`.
-- Optional depth: `competitor-profiling`, `customer-research`, `reverse-engineer-marketing`.
-
-## Stage 2 - Strategy
-- Send the summary to `marketing-director`. Output: decision, message house, plan, briefs.
-- For contested calls, run `marketing-council` for multiple expert angles.
-- **Checkpoint with the user** before production: show the decision and plan on one page.
-
-## Stage 3 - Production (parallel by asset)
-| Asset | Skill / agent |
-|---|---|
-| Landing / web copy | `copywriting`, then `copy-editing` |
-| Social posts | `social` |
-| Email flows | `emails` |
-| Ads | `ad-creative`, `ads` |
-| Video | `video-production` skill → `video-director` |
-| Images | `image` |
-| Launch | `launch`, `directory-submissions` |
-| Measurement | `analytics`, `conversion-tracking`, `ab-testing` |
-
-## Stage 4 - Review
-- `quality-control` skill on every asset (`quality-reviewer` agent).
-- High stakes: add `multi-model-delegation` for a second opinion.
-
-## Stage 5 - Deliver and hand off
-- Deliver with a one-paragraph summary, links to every file, and open items.
-- Write the handoff (`project-handoff` skill).
-
-## Files
-```
-research/<topic>/{facebook,instagram,x,web}.md, SUMMARY.md
-strategy/<campaign>.md
-assets/<campaign>/...
-reviews/<asset>-review.md
-```
+Rules:
+- Never invent market data, competitor facts or performance numbers; label assumptions vs evidence.
+- Checkpoint with the user after stage 5 (one page, Arabic) before producing assets at scale.
+- Use installed marketing skills inside stages (pricing, copywriting, ad-creative, social, emails, analytics, launch...).
+- Delivery: one Arabic paragraph with the recommendation, then the file list.

@@ -1,36 +1,19 @@
 ---
 name: github-skill-scout
-description: Use when the user asks whether a skill, agent, plugin, or MCP server exists for a task, or wants to extend this setup. Searches the plugin catalog, MCP registry and GitHub, vets candidates for quality and safety, and recommends - never installs without approval.
+description: Use when a task needs a capability (skill, plugin, MCP server, CLI) that is not installed, or the user asks if one exists. Searches by the actual task, vets candidates for licence, maintenance, source safety, permissions and overlap, and installs only after user approval, then tests and records it.
 ---
 
 # GitHub skill scout
 
-## 1. Check what is already here
-- Skills available this session and `~/.claude/reports/installed-skills.md`.
-- `SearchPlugins` (org catalog) and `SearchMcpRegistry` / `SuggestConnectors` if available.
+1. **Check installed first**: `~/.claude/reports/installed-skills.md`, the session's skill list, `SearchPlugins`.
+2. **Search by task** (not generic names): `gh search repos "<task words> claude skill"`, `gh search code "<task>" --filename SKILL.md`,
+   official directories (Anthropic skills/plugins, MCP registry via `SearchMcpRegistry`). Public repos clone via the git proxy.
+3. **Vet** with the `github-skill-scout` agent (clone to scratch, read every script/hook). Have
+   `security-permission-reviewer` review anything that runs code, adds hooks/MCP, or sends data out.
+4. **Present** at most 3 options in Arabic: what it does, risk, permissions, data shared, cost. Wait for approval.
+5. **Install** (approved only): plugin → `/plugin install`; skill → copy folder to `~/.claude/skills/<name>/`;
+   MCP → `claude mcp add` with least scope. Back up any file you overwrite to `~/.claude/backups/<timestamp>/`.
+6. **Test** with a small safe task; record result.
+7. **Record** in `~/.claude/reports/installed-skills.md`: name · source URL · commit/version · purpose · install date · test result · how to remove.
 
-## 2. Search GitHub
-```bash
-gh search repos "claude skill <topic>" --sort stars --limit 20
-gh search repos "<topic> mcp server" --sort stars --limit 20
-gh search code "name: <topic>" --filename SKILL.md --limit 30
-```
-Also check well-known collections (Anthropic's skills repo, the official MCP servers
-repo, curated "awesome" lists).
-
-## 3. Vet each candidate (read the files; do not trust the README alone)
-| Check | Pass when |
-|---|---|
-| Maintained | commit in last 6 months, issues answered |
-| Licence | present and permits use |
-| Scope | does one job; description is specific |
-| Safety | no obfuscated code, no curl-pipe-to-shell, no requests for tokens in chat, no hooks that send data out, no hidden network calls in scripts |
-| Fit | covers the gap without duplicating an installed skill |
-
-Read every script and hook in the candidate before recommending it.
-
-## 4. Report
-`name · URL · what it does · stars/last commit · licence · safety notes · verdict`.
-Recommend at most 3. Installation happens only after the user approves, and then into
-`~/.claude/skills/<name>/` (or via the plugin system). Update
-`~/.claude/reports/installed-skills.md` afterwards.
+Never: run `curl | sh` installers unread, install overlapping frameworks, enable auto-escalating "yolo" modes.
