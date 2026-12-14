@@ -4,7 +4,7 @@ All of the user's skills in one place — every skill that was installed (GitHub
 
 | Folder | What goes in it |
 |---|---|
-| `1-skills/` | Every skill (250), grouped by field (below). |
+| `1-skills/` | Every skill (254), grouped by field (below). |
 | `2-design-prompts/` | Empty for now: ready-made design and image/video prompts. |
 | `3-scene-references/` | Empty for now: reference images, frames and scenes that improve video production. |
 
@@ -90,6 +90,10 @@ Origin key: **custom** = written for this workspace · **upload** = your claude.
 | `threejs-react-three-fiber` | CloudAI-X/threejs-skills | Building three.js scenes from React with React Three Fiber and drei: renderer setup, the scene graph as JSX, frame-loop, state and loading h… |
 | `threejs-shaders` | CloudAI-X/threejs-skills | Custom GLSL vertex and fragment shaders: uniforms, varyings, shader chunks, extending built-in materials, instanced attributes, plus the sam… |
 | `threejs-textures` | CloudAI-X/threejs-skills | Three.js textures: image loading, color spaces, UV channels and transforms, texture types from canvas to HDR and KTX2, render targets, textu… |
+| `map-history-video` | pandeymynk/map-history-video-skill v1.0.0 | Make complete YouTube explainer videos about history, geography and economics in the "animated map documentary" style — e.g. "Why Haiti is p… |
+| `historical-video-standards` | custom (user rules) | The user's standing rules for any history video for YouTube (long video or Short), on top of map-history-video, video-production or any othe… |
+| `veo-3.2-prompter` | pexoai/pexo-skills 0.3.12 | Expert prompt engineering for Google Veo 3.2 (Artemis engine). Use when the user wants to generate a video with Veo 3.2, needs help crafting… |
+| `seedance-2.0-prompter` | pexoai/pexo-skills 0.3.12 | Expert prompt engineering for Seedance 2.0. Use when the user wants to generate a video with multimodal assets (images, videos, audio) and n… |
 
 ## `1-skills/marketing-strategy/` — Marketing strategy, plans, launch, pricing, psychology, partnerships
 
