@@ -4,7 +4,7 @@ All of the user's skills in one place — every skill that was installed (GitHub
 
 | Folder | What goes in it |
 |---|---|
-| `1-skills/` | Every skill (205), grouped by field (below). |
+| `1-skills/` | Every skill (250), grouped by field (below). |
 | `2-design-prompts/` | Empty for now: ready-made design and image/video prompts. |
 | `3-scene-references/` | Empty for now: reference images, frames and scenes that improve video production. |
 
@@ -45,7 +45,51 @@ Origin key: **custom** = written for this workspace · **upload** = your claude.
 | `video-shotcraft` | plugin | Create cinematic product videos from shot recipe cards, a validated template, and code/audio assets (Remotion + real page screenshots + 2.5D… |
 | `watch-video` | plugin | Make Claude "watch" a video — local file, public URL (yt-dlp), or Jira attachment (fully automated when an Atlassian API token is configured… |
 | `slack-gif-creator` | anthropics/skills | Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use … |
-
+| `blender-addon-development` | EL4CTEO/blender-skills | Write or debug a Blender add-on or extension with an operator, panel, bpy.props, preferences or modal tools. Use for registration errors, ma… |
+| `blender-animation` | EL4CTEO/blender-skills | Animate Blender objects and rigs with keyframes, F-curves, action slots and NLA clips. Retarget Mixamo or BVH mocap, bake a control rig to a… |
+| `blender-asset-qa` | EL4CTEO/blender-skills | Inspect a Blender mesh for z-fighting, floating parts, flipped normals, holes, UV defects, skin weights and missing textures. Use to review … |
+| `blender-camera-framing` | EL4CTEO/blender-skills | Fit a new Blender camera or check shot framing across animation frames. Use for cropped subjects, safe areas, copy space, portrait or orthog… |
+| `blender-character-rigging` | EL4CTEO/blender-skills | Build and fit Blender armatures, Rigify metarigs and game skeletons. Use for IK/FK, skinning, weight painting, deform bones and stress poses… |
+| `blender-clothing` | EL4CTEO/blender-skills | Make Blender clothing follow a character through poses and body morphs. Use for a shirt, pants or layered outfit, transfer skin weights, hid… |
+| `blender-compositing` | EL4CTEO/blender-skills | Finish a Blender render in the compositor. Inspect scene effects, composite a still background plate with alpha, adjust scene-linear exposur… |
+| `blender-core` | EL4CTEO/blender-skills | Run bpy in Blender 5.2 LTS or 5.3 through live MCP or a headless CLI. Inspect a .blend, find installed tools, resolve context and API errors… |
+| `blender-environment-kits` | EL4CTEO/blender-skills | Build Blender terrain from noise or a heightmap, scatter trees and rocks by slope and height, export biome masks, or check modular wall and … |
+| `blender-export-pipelines` | EL4CTEO/blender-skills | Export Blender assets to Unity, Unreal Engine, Roblox, Godot or the web using FBX, glTF/GLB and USD presets. Use for axes, scale, skeletal m… |
+| `blender-facial-shapekeys` | EL4CTEO/blender-skills | Set up Blender shape keys and facial rigs. Use for ARKit blendshapes, lip-sync visemes, mirrored expressions, corrective morphs and drivers.… |
+| `blender-game-optimization` | EL4CTEO/blender-skills | Reduce triangle count, draw calls and texture memory for Blender game assets. Measure mobile, web, VR or desktop budgets, clean meshes, make… |
+| `blender-gaussian-splats` | EL4CTEO/blender-skills | Inspect and import 3D Gaussian splat scans from PLY or SPZ in Blender. Check point budgets, opacity, rotation and spherical harmonics, then … |
+| `blender-geometry-nodes` | EL4CTEO/blender-skills | Build or debug Blender Geometry Nodes tools, procedural modifiers, fields and attributes. Use to inspect sockets, wire a node tree from JSON… |
+| `blender-hair-grooming` | EL4CTEO/blender-skills | Groom hair, fur or a beard on a Blender surface. Use for scalp masks, guide curves, interpolated children, curl, clumping, strand materials … |
+| `blender-hardsurface-modeling` | EL4CTEO/blender-skills | Model hard-surface props, furniture, vehicles and mechanical parts in Blender. Choose a bevel, boolean, subdivision and weighted normals sta… |
+| `blender-interchange-qa` | EL4CTEO/blender-skills | Re-import a delivered GLB, FBX, USDZ or other mesh export in a clean Blender process. Compare dimensions, triangles, UVs, materials, skin, m… |
+| `blender-lighting-lookdev` | EL4CTEO/blender-skills | Set up Blender studio lighting, HDRI environments, three-point rigs, product backdrops and looping turntables. Use to judge materials under … |
+| `blender-pbr-materials` | EL4CTEO/blender-skills | Wire a PBR material from texture maps or a measured preset in Blender. Use for Principled BSDF, metal and roughness values, ORM packing, col… |
+| `blender-pipeline-automation` | EL4CTEO/blender-skills | Batch convert a folder of FBX, GLB, OBJ, USD or .blend files in headless Blender. Inventory a library, run a skill over multiple files, shar… |
+| `blender-rendering` | EL4CTEO/blender-skills | Render stills, animation frames or previews in Blender Cycles, EEVEE or Workbench. Use for GPU selection, denoising, samples, color manageme… |
+| `blender-retopology-uv` | EL4CTEO/blender-skills | Retopologize a Blender sculpt or scan, unwrap UVs, pack islands, set texel density in px/m or prepare a lightmap. Choose manual edge flow, Q… |
+| `blender-scene-setup` | EL4CTEO/blender-skills | Organize a Blender scene by units, naming conventions, origins and collections. Audit transforms and missing files, append or link libraries… |
+| `blender-sculpting` | EL4CTEO/blender-skills | Sculpt organic forms and creatures in Blender. Use for multires detail, voxel remesh, dyntopo, masks, face sets and procedural sculpt operat… |
+| `blender-simulation` | EL4CTEO/blender-skills | Simulate Blender cloth draping, rigid body collisions, soft fabric, hair dynamics, fluids or smoke. Use for pinning, colliders, cache baking… |
+| `blender-stylized-npr` | EL4CTEO/blender-skills | Create anime, cartoon or cel shading in Blender. Use for toon bands, rim lighting, ink outlines, inverted hulls, Line Art, Grease Pencil and… |
+| `blender-texture-baking` | EL4CTEO/blender-skills | Bake a normal map, AO, curvature, thickness, ID or PBR texture set in Blender Cycles. Transfer high-poly sculpt detail to a low-poly mesh or… |
+| `blender-texturing` | EL4CTEO/blender-skills | Add wear, grime, dust, rust or roughness variation to Blender materials. Place a decal or sticker, build trim sheets and tileable surfaces, … |
+| `blender-time-of-day` | EL4CTEO/blender-skills | Light a Blender scene for dawn, golden hour, sunset, a moonlit night with stars, or overcast skies. Set sun and sky, exposure, volumetric fo… |
+| `blender-video-editing` | EL4CTEO/blender-skills | Edit rendered shots, footage, music, titles and crossfades into an MP4 or image sequence in Blender's VSE. Track features and solve a camera… |
+| `blender-weather-fx` | EL4CTEO/blender-skills | Create looping rain, falling snow, ash or embers in Blender. Add wet surfaces, puddles, ripples, snow cover and storm lightning, with geomet… |
+| `blender-workflow-recipes` | EL4CTEO/blender-skills | Plan complete multi-stage Blender projects such as a game-ready character from an AI generated mesh, a baked prop with LODs, a Roblox access… |
+| `threejs-animation` | CloudAI-X/threejs-skills | Keyframe, skeletal and morph-target animation, procedural motion and clip blending, on WebGL or with WebGPU and TSL. Use when animating obje… |
+| `threejs-asset-pipeline` | CloudAI-X/threejs-skills | Shrinking glTF assets for three.js with gltf-transform: inspect, validate and optimize commands, Draco, meshopt and quantization, KTX2, WebP… |
+| `threejs-fundamentals` | CloudAI-X/threejs-skills | Three.js scene setup: scenes and fog, cameras, the renderer and tone mapping, the animation loop, object hierarchies, transforms, core math … |
+| `threejs-geometry` | CloudAI-X/threejs-skills | Creating and shaping three.js geometry: built-in shapes, 3D text, vertex buffers and attributes, merging, instancing, batching, point clouds… |
+| `threejs-interaction` | CloudAI-X/threejs-skills | Picking with raycasting, camera controls, transform gizmos, drag, hover and box selection for three.js, identical under WebGL and WebGPU. Us… |
+| `threejs-lighting` | CloudAI-X/threejs-skills | Light types and physical units, shadow maps, HDR environment lighting, light probes, and lighting performance, on WebGL or with WebGPU and T… |
+| `threejs-loaders` | CloudAI-X/threejs-skills | Loading three.js assets: glTF with Draco, meshopt and KTX2 compression, other model formats, textures, HDR and EXR environments, progress, c… |
+| `threejs-materials` | CloudAI-X/threejs-skills | Choosing and configuring three.js materials - unlit, diffuse, specular, PBR, toon, point and line materials - shared properties like blendin… |
+| `threejs-performance` | CloudAI-X/threejs-skills | Measuring and optimizing three.js speed: render statistics, memory counters, fewer draw calls via merging, instancing, batching and LOD, fil… |
+| `threejs-postprocessing` | CloudAI-X/threejs-skills | Three.js post-processing: composer pass chains, built-in renderer effects, and the WebGPU/TSL node pipeline — bloom, depth of field, ambient… |
+| `threejs-react-three-fiber` | CloudAI-X/threejs-skills | Building three.js scenes from React with React Three Fiber and drei: renderer setup, the scene graph as JSX, frame-loop, state and loading h… |
+| `threejs-shaders` | CloudAI-X/threejs-skills | Custom GLSL vertex and fragment shaders: uniforms, varyings, shader chunks, extending built-in materials, instanced attributes, plus the sam… |
+| `threejs-textures` | CloudAI-X/threejs-skills | Three.js textures: image loading, color spaces, UV channels and transforms, texture types from canvas to HDR and KTX2, render targets, textu… |
 
 ## `1-skills/marketing-strategy/` — Marketing strategy, plans, launch, pricing, psychology, partnerships
 
