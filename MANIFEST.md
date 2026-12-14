@@ -25,7 +25,7 @@ _Updated 2026-12-14. Durable copy: github.com/mlk604mlk-star/claude-config (repo
 | | file-analyst, project-handoff-manager | haiku |
 | Final gate | quality-reviewer | opus |
 
-## Skills (`my-skills/`, 255)
+## Skills (`my-skills/`, 256)
 All skills in `my-skills/1-skills/<category>/<skill>/` (video-and-motion, marketing-strategy, ads-content-social,
 seo-website-conversion, analytics-sales, research, design-and-ux, documents-and-office, coding-and-dev, workflow-and-tools); full list in `my-skills/README.md`.
 9 custom: intelligent-discovery · marketing-workflow · video-production · motion-graphics-sound-design · social-platform-research ·
