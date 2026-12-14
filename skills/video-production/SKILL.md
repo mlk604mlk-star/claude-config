@@ -17,17 +17,19 @@ voiceover (language, dialect, voice) · **music allowed?** · SFX · generation 
 
 ## 2. Script and storyboard
 `scriptwriter` → `storyboard-planner` (sequential: storyboard needs the script timings).
-In parallel with the storyboard: `motion-graphics-analyst` on references (if any); `sound-designer` cue sheet (voice priority: SFX and music ducked under speech via the `video-sfx` skill, `--voice-safe`).
+In parallel with the storyboard: `motion-graphics-analyst` on references (if any); `sound-designer` cue sheet.
+For every video task, load `motion-graphics-sound-design` for motion language, typography, transitions and sound-to-motion sync. Keep this as a specialist layer; do not add tools or dependencies unless needed and approved.
 
 ## 3. Production
-`production-tool-operator` executes: Remotion (`remotion:*`, `video-shotcraft`), HyperFrames MCP, ElevenLabs
-(`creative_generate_*`; poll status; never resubmit to retry), ffmpeg. Every output listed with ffprobe.
+`production-tool-operator` executes only verified tools: Remotion (`remotion:*`, `video-shotcraft`), HyperFrames MCP, ElevenLabs
+(`creative_generate_*`; estimate paid runs first, poll status; never resubmit to retry), searchable SFX library if connected, ffmpeg. Every output listed with ffprobe.
 
 ## 4. Review
 `visual-continuity-reviewer` and `motion-graphics-analyst` (our render) in parallel → apply MUST FIX →
 `final-video-quality-reviewer` on the **actual rendered file**. Max 2 fix rounds, then report remaining issues.
+Check visual quality and audio sync, voice masking, clipping and measured loudness.
 
 ## 5. Deliver
-Arabic summary, file paths, specs table, measured loudness, asset sources/licences, generations used.
+Arabic summary, file paths, specs table, measured loudness (or NOT MEASURED), asset sources/licences, generations used.
 
 Never add music when prohibited. Never call a video complete without a rendered file that passed final QA.
