@@ -1,6 +1,6 @@
 # Workspace manifest
 
-_Updated 2026-12-09. Durable copy: github.com/mlk604mlk-star/claude-config (reports/ is not committed)._
+_Updated 2026-12-14. Durable copy: github.com/mlk604mlk-star/claude-config (reports/ is not committed)._
 
 ## Core
 | Path | Purpose |
@@ -25,9 +25,8 @@ _Updated 2026-12-09. Durable copy: github.com/mlk604mlk-star/claude-config (repo
 | | file-analyst, project-handoff-manager | haiku |
 | Final gate | quality-reviewer | opus |
 
-## Skills (`skills/`, 8 custom)
-intelligent-discovery · marketing-workflow · video-production · social-platform-research · github-skill-scout ·
-multi-model-delegation (+ `scripts/ask-gemini.sh`) · project-handoff · quality-control.
+## Skills (`skills/`, 9 custom)
+intelligent-discovery · marketing-workflow · video-production · motion-graphics-sound-design · social-platform-research · github-skill-scout · multi-model-delegation (+ `scripts/ask-gemini.sh`) · project-handoff · quality-control.
 
 ## Removed (backed up in `backups/20261209T135402Z/agents/`)
 `external-model-reviewer` → replaced by `external-model-coordinator`; `video-analyst` → replaced by `motion-graphics-analyst`.
