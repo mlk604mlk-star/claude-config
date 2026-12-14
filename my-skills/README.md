@@ -4,7 +4,7 @@ All of the user's skills in one place — every skill that was installed (GitHub
 
 | Folder | What goes in it |
 |---|---|
-| `1-skills/` | Every skill (194), grouped by field (below). |
+| `1-skills/` | Every skill (205), grouped by field (below). |
 | `2-design-prompts/` | Empty for now: ready-made design and image/video prompts. |
 | `3-scene-references/` | Empty for now: reference images, frames and scenes that improve video production. |
 
@@ -44,6 +44,8 @@ Origin key: **custom** = written for this workspace · **upload** = your claude.
 | `video-sfx` | upload | Default sound-effects skill for every video the user asks for (promo, explainer, reel, screencast, HyperFrames, Remotion, After Effects, Pre… |
 | `video-shotcraft` | plugin | Create cinematic product videos from shot recipe cards, a validated template, and code/audio assets (Remotion + real page screenshots + 2.5D… |
 | `watch-video` | plugin | Make Claude "watch" a video — local file, public URL (yt-dlp), or Jira attachment (fully automated when an Atlassian API token is configured… |
+| `slack-gif-creator` | anthropics/skills | Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use … |
+
 
 ## `1-skills/marketing-strategy/` — Marketing strategy, plans, launch, pricing, psychology, partnerships
 
@@ -172,6 +174,12 @@ Origin key: **custom** = written for this workspace · **upload** = your claude.
 | `ux-copy` | plugin | Write or review UX copy — microcopy, error messages, empty states, CTAs. Trigger with "write copy for", "what should this button say?", "rev… |
 | `verbs` | plugin | Enforces verb-first CTA and button labels; bans OK, Submit, and Proceed. Use when writing buttons, links, menus, or reviewing UI microcopy. |
 | `viewports` | plugin | Keeps layouts usable from 375px to 1280px: no page overflow, collapsed chrome, profile touch targets, and tap-first actions. Use when buildi… |
+| `canvas-design` | anthropics/skills | Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a pos… |
+| `algorithmic-art` | anthropics/skills | Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art … |
+| `frontend-design` | anthropics/skills | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typog… |
+| `theme-factory` | anthropics/skills | Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set t… |
+| `brand-guidelines` | anthropics/skills | Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use… |
+
 
 ## `1-skills/documents-and-office/` — Documents: Word, PDF, PowerPoint, Excel, Google Docs
 
@@ -183,6 +191,9 @@ Origin key: **custom** = written for this workspace · **upload** = your claude.
 | `pdf` | anthropic | Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining o… |
 | `pptx` | anthropic | Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch… |
 | `xlsx` | anthropic | Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or… |
+| `doc-coauthoring` | anthropics/skills | Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical s… |
+| `internal-comms` | anthropics/skills | A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use … |
+
 
 ## `1-skills/coding-and-dev/` — Coding and software development
 
@@ -242,6 +253,10 @@ Origin key: **custom** = written for this workspace · **upload** = your claude.
 | `writing-plans` | plugin | Use when you have a spec or requirements for a multi-step task, before touching code |
 | `writing-shape` | plugin | Writing, exploit: shape raw material into an article, paragraph by paragraph. |
 | `writing-skills` | plugin | Use when creating new skills, editing existing skills, or verifying skills work before deployment |
+| `web-artifacts-builder` | anthropics/skills | Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS,… |
+| `webapp-testing` | anthropics/skills | Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI be… |
+| `mcp-builder` | anthropics/skills | Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-design… |
+
 
 ## `1-skills/workflow-and-tools/` — Workflow: planning, review, handoff, model choice, browser/computer tools, making skills
 
