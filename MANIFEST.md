@@ -25,12 +25,12 @@ _Updated 2026-12-14. Durable copy: github.com/mlk604mlk-star/claude-config (repo
 | | file-analyst, project-handoff-manager | haiku |
 | Final gate | quality-reviewer | opus |
 
-## Skills (`my-skills/`, 66)
+## Skills (`my-skills/`, 194)
 All skills in `my-skills/1-skills/<category>/<skill>/` (video-and-motion, marketing-strategy, ads-content-social,
-seo-website-conversion, analytics-sales, research, workflow-and-tools); full list in `my-skills/README.md`.
+seo-website-conversion, analytics-sales, research, design-and-ux, documents-and-office, coding-and-dev, workflow-and-tools); full list in `my-skills/README.md`.
 9 custom: intelligent-discovery · marketing-workflow · video-production · motion-graphics-sound-design · social-platform-research ·
 github-skill-scout · multi-model-delegation (+ `scripts/ask-gemini.sh`) · project-handoff · quality-control.
-`install.sh` copies them flat to `~/.claude/skills/`. `my-skills/2-design-prompts/` and `my-skills/3-scene-references/`: empty, for video work.
+`install.sh` copies them flat to `~/.claude/skills/`, except the 132 listed in `my-skills/provided-by-claude.txt` (Claude already supplies them). `my-skills/2-design-prompts/` and `my-skills/3-scene-references/`: empty, for video work.
 
 ## Removed (backed up in `backups/20261209T135402Z/agents/`)
 `external-model-reviewer` → replaced by `external-model-coordinator`; `video-analyst` → replaced by `motion-graphics-analyst`.
