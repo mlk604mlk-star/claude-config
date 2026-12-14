@@ -1,6 +1,6 @@
 # claude-config
 
-Global Claude Code configuration: a multi-agent workspace: 31 agents, 8 workflow skills,
+Global Claude Code configuration: a multi-agent workspace: 31 agents, 66 skills (all in `my-skills/`),
 settings, and environment reports. Mirrors the layout of `~/.claude/`.
 
 ## Install
@@ -23,6 +23,9 @@ git clone -q --depth 1 https://github.com/mlk604mlk-star/claude-config.git /tmp/
 So any change pushed to this repo is picked up by the next new chat.
 
 Start a new Claude Code session afterwards; agents and skills load at session start.
+
+All skills live in `my-skills/1-skills/<category>/<skill>/` (see `my-skills/README.md` for the full list);
+`my-skills/2-design-prompts/` and `my-skills/3-scene-references/` hold prompts and reference scenes for video work.
 
 See `CLAUDE.md` for how the agents and skills fit together.
 

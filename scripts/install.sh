@@ -7,11 +7,24 @@ DST="$HOME/.claude"
 BK="$DST/backups/$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$DST"
 cd "$SRC"
-find CLAUDE.md settings.json MANIFEST.md agents skills projects -type f | while read -r f; do
+find CLAUDE.md settings.json MANIFEST.md agents projects -type f | while read -r f; do
   if [ -e "$DST/$f" ] && ! cmp -s "$f" "$DST/$f"; then
     mkdir -p "$BK/$(dirname "$f")"; cp -a "$DST/$f" "$BK/$f"
   fi
   mkdir -p "$DST/$(dirname "$f")"; cp -a "$f" "$DST/$f"
 done
+# Skills live in my-skills/1-skills/<category>/<skill>/; Claude Code only loads ~/.claude/skills/<skill>/,
+# so each skill is copied there flat. Skills already provided by a synced claude.ai upload are skipped (no duplicates).
+find my-skills/1-skills -mindepth 2 -maxdepth 2 -type d | while read -r d; do
+  n="$(basename "$d")"
+  if compgen -G "$DST/plugins/synced/*/$n/skills/$n/SKILL.md" >/dev/null; then continue; fi
+  find "$d" -type f | while read -r f; do
+    t="skills/$n/${f#"$d"/}"
+    if [ -e "$DST/$t" ] && ! cmp -s "$f" "$DST/$t"; then
+      mkdir -p "$BK/$(dirname "$t")"; cp -a "$DST/$t" "$BK/$t"
+    fi
+    mkdir -p "$DST/$(dirname "$t")"; cp -a "$f" "$DST/$t"
+  done
+done
 chmod +x "$DST/skills/multi-model-delegation/scripts/ask-gemini.sh" 2>/dev/null || true
-echo "claude-config installed: $(ls "$DST/agents" | wc -l) agents"
+echo "claude-config installed: $(ls "$DST/agents" | wc -l) agents, $(find my-skills/1-skills -mindepth 2 -maxdepth 2 -type d | wc -l) skills in my-skills"
