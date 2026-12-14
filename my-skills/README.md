@@ -4,7 +4,7 @@ All of the user's skills in one place — every skill that was installed (GitHub
 
 | Folder | What goes in it |
 |---|---|
-| `1-skills/` | Every skill (254), grouped by field (below). |
+| `1-skills/` | Every skill (255), grouped by field (below). |
 | `2-design-prompts/` | Empty for now: ready-made design and image/video prompts. |
 | `3-scene-references/` | Empty for now: reference images, frames and scenes that improve video production. |
 
@@ -94,6 +94,7 @@ Origin key: **custom** = written for this workspace · **upload** = your claude.
 | `historical-video-standards` | custom (user rules) | The user's standing rules for any history video for YouTube (long video or Short), on top of map-history-video, video-production or any othe… |
 | `veo-3.2-prompter` | pexoai/pexo-skills 0.3.12 | Expert prompt engineering for Google Veo 3.2 (Artemis engine). Use when the user wants to generate a video with Veo 3.2, needs help crafting… |
 | `seedance-2.0-prompter` | pexoai/pexo-skills 0.3.12 | Expert prompt engineering for Seedance 2.0. Use when the user wants to generate a video with multimodal assets (images, videos, audio) and n… |
+| `3d-modeling-topology` | custom (user rules) | The user's standing 3D modeling standard (veteran 3D artist approach). Use whenever building, reviewing or fixing any 3D model or scene… |
 
 ## `1-skills/marketing-strategy/` — Marketing strategy, plans, launch, pricing, psychology, partnerships
 

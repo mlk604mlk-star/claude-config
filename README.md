@@ -1,6 +1,6 @@
 # claude-config
 
-Global Claude Code configuration: a multi-agent workspace: 31 agents, 254 skills (all in `my-skills/`),
+Global Claude Code configuration: a multi-agent workspace: 31 agents, 255 skills (all in `my-skills/`),
 settings, and environment reports. Mirrors the layout of `~/.claude/`.
 
 ## Install
