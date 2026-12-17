@@ -1,0 +1,6 @@
+{
+  "final_prompt": "Vertical tracking shot, three-quarter front view at headlight height: a red off-road 4x4 with roof rack, luggage, snorkel and light bar drives toward camera on a rutted dirt trail through a dense pine forest at golden hour. In the first second the stylized low-poly 3D world transforms seamlessly into photorealistic live-action: faceted cones become real pine trees with detailed needles and bark, flat panels become glossy red automotive paint with real reflections, tyres gain real mud-terrain tread. Camera keeps a smooth handheld-stabilised tracking move alongside the vehicle. Warm low sun rays through the trees, dust kicked up behind the rear wheels, shallow depth of field, anamorphic lens flare, cinematic colour grade, shot on ARRI Alexa. Engine rumble, gravel crunching under tyres, birds in the forest.",
+  "first_frame": "lastframe_3d.png",
+  "recommended_parameters": {"model": "veo (latest available)", "duration_seconds": 8, "trim_to_seconds": 5, "aspect_ratio": "9:16", "resolution": "1080p", "generate_audio": true, "number_of_videos": 1},
+  "notes": "No brand names or logos. Output trimmed to 5 s and joined after part1_3d.mp4 with ffmpeg."
+}
