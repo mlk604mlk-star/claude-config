@@ -12,9 +12,7 @@ The main session is the dispatcher: only it can launch subagents (spawn depth is
 - **Standard task** → one or two specialist agents.
 - **Significant task** → `intelligent-discovery` skill → `general-manager` plan → team → review.
 - **Risky task** (publish, send, spend, delete, change accounts/settings) → plan + explicit user approval first.
-**Standing authorization:** the user has asked that agents be used automatically. When a request matches the
-routing table below (e.g. "I want a marketing plan"), invoke that skill and launch the agents it names without
-waiting for the user to name a skill or an agent. The user never needs to type agent names.
+**Custom agents are DISABLED** (moved to `agents-disabled/`, by the user's request, to save credits). Do not launch custom agents (general-manager, video-director, etc.) and do not use `intelligent-discovery`/`general-manager` flows that need them. Do the work directly in the main session. To re-enable: rename `agents-disabled/` back to `agents/` and restore the **Standing authorization** paragraph from the backup in `~/.claude/backups/` or git history.
 Parallel only for independent work. Never let two agents edit the same file at once.
 
 ## Routing
