@@ -284,7 +284,7 @@ function drawPanel(t) {
     ctx.font = '800 46px Cairo'; ctx.fillStyle = '#ffc93c';
     ctx.fillText('مواعيد الدوام', W - 70, y0 + 108);
     ctx.font = '600 30px Cairo'; ctx.fillStyle = '#9fb0d0';
-    ctx.textAlign = 'left'; ctx.fillText('جميع أيام الأسبوع', 70, y0 + 106); ctx.textAlign = 'right';
+    ctx.textAlign = 'left'; ctx.fillText('دوام متواصل بدون فترات', 70, y0 + 106); ctx.textAlign = 'right';
   });
   const card = (i, y, label, value, accent) => lineIn(i, () => {
     rr(60, y, W - 120, 92, 22); ctx.fillStyle = 'rgba(255,255,255,.045)'; ctx.fill();
@@ -295,10 +295,9 @@ function drawPanel(t) {
     ctx.font = '800 36px Cairo'; ctx.fillStyle = accent; ctx.textAlign = 'left';
     ctx.fillText(value, 92, y + 59); ctx.textAlign = 'right';
   });
-  card(1, y0 + 140, 'الفترة الصباحية', '8 صباحًا – 12 ظهرًا', '#ffd75e');
-  card(2, y0 + 246, 'الفترة المسائية', '4 عصرًا – 10 ليلًا', '#7fb2ff');
-  card(3, y0 + 352, 'يوم الجمعة', 'من 4 عصرًا فقط', '#ff9a5a');
-  lineIn(4, () => {
+  card(1, y0 + 165, 'السبت – الخميس', '8 صباحًا – 10 ليلًا', '#ffd75e');
+  card(2, y0 + 300, 'يوم الجمعة', '3:30 عصرًا – 10 ليلًا', '#ff9a5a');
+  lineIn(3, () => {
     const y = y0 + 478, bw = W - 120;
     rr(60, y, bw, 120, 30);
     const gg = ctx.createLinearGradient(60, 0, 60 + bw, 0); gg.addColorStop(0, '#f0a81c'); gg.addColorStop(1, '#ffdb6e');
