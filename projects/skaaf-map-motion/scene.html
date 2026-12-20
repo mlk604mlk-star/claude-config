@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Cairo'; src: url('fonts/Cairo.ttf') format('truetype'); font-weight: 200 1000; }
+  html, body { margin: 0; background: #070c16; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920, MAP_H = 1230;
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+
+// ---------- helpers ----------
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const prog = (t, s, d) => clamp((t - s) / d);
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+// ---------- geography (schematic of the user's screenshot) ----------
+const R = { x: 540, y: 470 };                       // Jawlat Al-Batt roundabout
+const southX = y => 540 - 70 * (y - 470) / 830;      // N-S street slants slightly west going south
+const ROADS = [
+  { pts: [[-60, 650], [R.x, R.y]], w: 46, main: true },          // main road west
+  { pts: [[R.x, R.y], [1140, 505]], w: 46, main: true },         // main road east
+  { pts: [[R.x, R.y], [615, -60]], w: 30 },                      // north street
+  { pts: [[R.x, R.y], [southX(2150), 2150]], w: 30 },            // south street (college / shop)
+  { pts: [[southX(800), 800], [1140, 788]], w: 20 },             // hospital gate street
+  { pts: [[598, 150], [820, 160]], w: 16 },                      // mosque lane
+  { pts: [[-60, 250], [585, 240]], w: 14 },
+  { pts: [[580, 330], [1140, 320]], w: 14 },
+  { pts: [[-60, 1110], [southX(1100), 1100]], w: 14 },
+  { pts: [[-60, 1420], [1140, 1400]], w: 14 },
+  { pts: [[-60, 1720], [1140, 1700]], w: 14 },
+  { pts: [[southX(1060), 1060], [1140, 1050]], w: 14 },
+  { pts: [[250, 560], [120, 2150]], w: 12 },
+  { pts: [[820, 495], [880, 2150]], w: 12 },
+  { pts: [[300, -60], [330, 520]], w: 12 },
+  { pts: [[860, -60], [880, 500]], w: 12 },
+];
+const ROAD_START = [0, 0.05, 0.12, 0.12, 0.3, 0.35, 0.2, 0.25, 0.3, 0.35, 0.4, 0.32, 0.22, 0.27, 0.15, 0.18];
+
+const LM = {
+  mosque:   { x: 720, y: 150, color: '#ff4d5e', name: 'مسجد أبي ذر', icon: 'mosque', side: 1 },
+  shaibani: { x: 440, y: 395, color: '#d9a873', name: 'مطعم الشيباني', icon: 'food', side: -1 },
+  college:  { x: 430, y: 820, color: '#3ee07a', name: 'بوابة كلية الطب', icon: 'cap', side: -1 },
+  hospital: { x: 905, y: 705, color: '#b9774d', name: 'المستشفى الجمهوري', icon: 'cross', side: -1 },
+  qat:      { x: 640, y: 1010, color: '#ff8a1f', name: 'سوق القات', icon: 'basket', side: 1 },
+};
+const SHOP = { x: 572, y: 905 };
+const ORDER = ['mosque', 'shaibani', 'college', 'hospital', 'qat'];
+const POP_T = 1.0, POP_GAP = 0.3;
+
+// deterministic city blocks
+function distSeg(px, py, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
+  const t = clamp(((px - ax) * dx + (py - ay) * dy) / l);
+  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+}
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const BLOCKS = [];
+for (let gy = -40; gy < 2150; gy += 58) for (let gx = -40; gx < W + 40; gx += 64) {
+  const w = 40 + rnd() * 18, h = 34 + rnd() * 16, x = gx + rnd() * 6, y = gy + rnd() * 6;
+  const cx = x + w / 2, cy = y + h / 2;
+  if (Math.hypot(cx - R.x, cy - R.y) < 120) continue;
+  let ok = true;
+  for (const r of ROADS) if (distSeg(cx, cy, ...r.pts[0], ...r.pts[1]) < r.w / 2 + 30) { ok = false; break; }
+  if (ok) BLOCKS.push({ x, y, w, h, s: rnd() });
+}
+
+// ---------- drawing pieces ----------
+function drawRoads(t) {
+  ROADS.forEach((r, i) => {
+    const p = easeOut(prog(t, ROAD_START[i], 0.7));
+    if (p <= 0) return;
+    const [a, b] = r.pts, x2 = a[0] + (b[0] - a[0]) * p, y2 = a[1] + (b[1] - a[1]) * p;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = r.main ? '#25324d' : '#1c2740'; ctx.lineWidth = r.w;
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.strokeStyle = r.main ? 'rgba(120,160,255,.28)' : 'rgba(120,160,255,.14)';
+    ctx.lineWidth = r.main ? 3 : 2;
+    if (r.main) ctx.setLineDash([22, 18]);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.setLineDash([]);
+  });
+}
+
+function drawZones(t) {
+  // college campus (behind the green gate) and hospital compound
+  const zones = [
+    { x: 120, y: 690, w: 290, h: 330, c: '62,224,122', label: 'كلية الطب', t0: POP_T + 2 * POP_GAP },
+    { x: 700, y: 560, w: 330, h: 190, c: '185,119,77', label: '', t0: POP_T + 3 * POP_GAP },
+  ];
+  zones.forEach(z => {
+    const p = easeOut(prog(t, z.t0, 0.5));
+    if (p <= 0) return;
+    ctx.save(); ctx.globalAlpha = p;
+    rr(z.x, z.y, z.w, z.h, 26);
+    ctx.fillStyle = `rgba(${z.c},.10)`; ctx.fill();
+    ctx.setLineDash([12, 10]); ctx.lineWidth = 3; ctx.strokeStyle = `rgba(${z.c},.55)`; ctx.stroke(); ctx.setLineDash([]);
+    if (z.label) {
+      ctx.font = '700 34px Cairo'; ctx.fillStyle = `rgba(${z.c},.9)`; ctx.textAlign = 'center';
+      ctx.fillText(z.label, z.x + z.w / 2, z.y + z.h / 2 + 40);
+    }
+    ctx.restore();
+  });
+  // hospital gate marker on the street
+  const pg = easeOut(prog(t, POP_T + 3 * POP_GAP + 0.15, 0.4));
+  if (pg > 0) {
+    ctx.save(); ctx.globalAlpha = pg;
+    const gx = southX(800) + 40, gy = 797;
+    ctx.fillStyle = '#b9774d'; rr(gx - 8, gy - 22, 16, 44, 4); ctx.fill();
+    ctx.font = '600 24px Cairo'; ctx.fillStyle = '#e0a57d'; ctx.textAlign = 'left';
+    ctx.fillText('بوابة المستشفى', gx + 150, gy - 30);
+    ctx.restore();
+  }
+}
+
+function drawRoundabout(t) {
+  const p = easeOut(prog(t, 0.5, 0.6));
+  if (p <= 0) return;
+  ctx.save();
+  ctx.lineWidth = 34; ctx.strokeStyle = '#25324d';
+  ctx.beginPath(); ctx.arc(R.x, R.y, 62, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * p); ctx.stroke();
+  ctx.fillStyle = '#0f2a22'; ctx.globalAlpha = p;
+  ctx.beginPath(); ctx.arc(R.x, R.y, 42, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(80,220,160,.6)'; ctx.lineWidth = 3; ctx.stroke();
+  // little tree
+  ctx.fillStyle = '#3fd99a';
+  ctx.beginPath(); ctx.moveTo(R.x, R.y - 24); ctx.lineTo(R.x + 16, R.y + 6); ctx.lineTo(R.x - 16, R.y + 6); ctx.fill();
+  ctx.fillRect(R.x - 3, R.y + 6, 6, 10);
+  ctx.globalAlpha = easeOut(prog(t, 0.8, 0.4));
+  pill(R.x + 150, R.y - 70, 'جولة البط', '#3fd99a', 30);
+  ctx.restore();
+}
+
+function pill(x, y, text, color, size = 28) {
+  ctx.font = `700 ${size}px Cairo`;
+  const w = ctx.measureText(text).width + 36, h = size + 22;
+  rr(x - w / 2, y - h / 2, w, h, h / 2);
+  ctx.fillStyle = 'rgba(8,13,24,.88)'; ctx.fill();
+  ctx.lineWidth = 2.5; ctx.strokeStyle = color; ctx.stroke();
+  ctx.fillStyle = '#f2f5ff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, x, y + 2); ctx.textBaseline = 'alphabetic';
+}
+
+function icon(kind, x, y, s) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+  if (kind === 'mosque') {
+    ctx.beginPath(); ctx.arc(-2, 2, 10, Math.PI, 0); ctx.fill(); ctx.fillRect(-12, 2, 20, 10);
+    ctx.fillRect(10, -12, 5, 24); ctx.beginPath(); ctx.arc(12.5, -13, 3.5, 0, 7); ctx.fill();
+  } else if (kind === 'food') {
+    ctx.beginPath(); ctx.moveTo(-7, -12); ctx.lineTo(-7, 13); ctx.moveTo(-11, -12); ctx.lineTo(-11, -3); ctx.moveTo(-3, -12); ctx.lineTo(-3, -3);
+    ctx.moveTo(-11, -3); ctx.lineTo(-3, -3); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(8, -5, 4.5, 8, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(8, 2); ctx.lineTo(8, 13); ctx.stroke();
+  } else if (kind === 'cap') {
+    ctx.beginPath(); ctx.moveTo(-15, -3); ctx.lineTo(0, -10); ctx.lineTo(15, -3); ctx.lineTo(0, 4); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-8, 1); ctx.lineTo(-8, 8); ctx.quadraticCurveTo(0, 13, 8, 8); ctx.lineTo(8, 1); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(13, -2); ctx.lineTo(13, 9); ctx.stroke();
+  } else if (kind === 'cross') {
+    ctx.fillRect(-4.5, -13, 9, 26); ctx.fillRect(-13, -4.5, 26, 9);
+  } else if (kind === 'basket') {
+    ctx.beginPath(); ctx.moveTo(-14, -2); ctx.lineTo(14, -2); ctx.lineTo(10, 12); ctx.lineTo(-10, 12); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -2, 9, Math.PI, 0); ctx.stroke();
+    ctx.fillStyle = '#3ecf6a'; ctx.beginPath(); ctx.ellipse(-4, -7, 3, 6, -0.5, 0, 7); ctx.ellipse(4, -7, 3, 6, 0.5, 0, 7); ctx.fill();
+  } else if (kind === 'shop') {
+    ctx.fillStyle = '#1a1206';
+    ctx.fillRect(-14, -2, 28, 15);
+    ctx.beginPath(); ctx.moveTo(-17, -2); ctx.lineTo(-13, -13); ctx.lineTo(13, -13); ctx.lineTo(17, -2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffc93c'; ctx.fillRect(-4, 3, 8, 10);
+  }
+  ctx.restore();
+}
+
+function pin(x, y, color, kind, s, glow) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.shadowColor = color; ctx.shadowBlur = glow;
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.moveTo(0, 0);
+  ctx.bezierCurveTo(-10, -18, -30, -34, -30, -58); ctx.arc(0, -58, 30, Math.PI, 0); ctx.bezierCurveTo(30, -34, 10, -18, 0, 0);
+  ctx.fill(); ctx.shadowBlur = 0;
+  ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.arc(0, -58, 22, 0, 7); ctx.fill();
+  ctx.restore();
+  icon(kind, x, y - 58 * s, s);
+}
+
+function drawLandmarks(t) {
+  ORDER.forEach((k, i) => {
+    const L = LM[k], t0 = POP_T + i * POP_GAP;
+    const p = prog(t, t0, 0.45);
+    if (p <= 0) return;
+    const s = backOut(p) * 0.95;
+    // ground ring
+    ctx.save(); ctx.globalAlpha = clamp(p * 2) * .6;
+    ctx.strokeStyle = L.color; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(L.x, L.y, 18, 7, 0, 0, 7); ctx.stroke(); ctx.restore();
+    pin(L.x, L.y, L.color, L.icon, s, 22);
+    const lp = easeOut(prog(t, t0 + 0.15, 0.35));
+    if (lp > 0) {
+      ctx.save(); ctx.globalAlpha = lp;
+      ctx.font = '700 28px Cairo';
+      const w = ctx.measureText(L.name).width + 36;
+      const lx = L.x + L.side * (w / 2 + 42) - L.side * (1 - lp) * 20;
+      pill(lx, L.y - 52, L.name, L.color, 28);
+      ctx.restore();
+    }
+  });
+}
+
+function drawRoute(t) {
+  const p = easeInOut(prog(t, 2.55, 1.0));
+  if (p <= 0) return;
+  // route: roundabout -> down the street -> shop
+  const pts = [[R.x - 4, R.y + 62], [southX(900) + 4, 900], [SHOP.x - 22, SHOP.y]];
+  const segs = []; let total = 0;
+  for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(l); total += l; }
+  let rem = total * p;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#ffc93c'; ctx.lineWidth = 9; ctx.shadowColor = '#ffc93c'; ctx.shadowBlur = 18;
+  ctx.setLineDash([2, 18]); ctx.lineDashOffset = -t * 60;
+  ctx.beginPath(); ctx.moveTo(...pts[0]);
+  let head = pts[0];
+  for (let i = 1; i < pts.length && rem > 0; i++) {
+    const f = Math.min(1, rem / segs[i - 1]);
+    head = [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f];
+    ctx.lineTo(...head); rem -= segs[i - 1];
+  }
+  ctx.stroke(); ctx.setLineDash([]);
+  if (p < 1) { ctx.fillStyle = '#fff4cf'; ctx.beginPath(); ctx.arc(head[0], head[1], 9, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+
+function drawShop(t) {
+  const t0 = 3.45;
+  const p = prog(t, t0, 0.5);
+  if (p <= 0) return;
+  // pulse rings
+  for (let k = 0; k < 3; k++) {
+    const rp = ((t - t0 - k * 0.45) % 1.35) / 1.35;
+    if (t - t0 - k * 0.45 < 0) continue;
+    ctx.save(); ctx.globalAlpha = (1 - rp) * .7; ctx.strokeStyle = '#ffc93c'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.ellipse(SHOP.x, SHOP.y, 20 + rp * 110, (20 + rp * 110) * .42, 0, 0, 7); ctx.stroke(); ctx.restore();
+  }
+  const drop = 1 - easeOut(clamp(p * 1.3));
+  const s = 1.35 * backOut(clamp(p * 1.1));
+  pin(SHOP.x, SHOP.y - drop * 160, '#ffc93c', 'shop', s, 40);
+  const lp = easeOut(prog(t, t0 + 0.3, 0.4));
+  if (lp > 0) {
+    ctx.save(); ctx.globalAlpha = lp;
+    const bx = SHOP.x + 200 - (1 - lp) * 30, by = SHOP.y - 80;
+    ctx.font = '900 54px Cairo';
+    const w = ctx.measureText('سكاف').width + 64, h = 86;
+    rr(bx - w / 2, by - h / 2, w, h, 22);
+    const g = ctx.createLinearGradient(bx - w / 2, 0, bx + w / 2, 0);
+    g.addColorStop(0, '#ffdb6e'); g.addColorStop(1, '#f0a81c');
+    ctx.fillStyle = g; ctx.shadowColor = '#ffc93c'; ctx.shadowBlur = 30; ctx.fill(); ctx.shadowBlur = 0;
+    ctx.fillStyle = '#1a1206'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('سكاف', bx, by + 4); ctx.textBaseline = 'alphabetic';
+    ctx.font = '700 24px Cairo'; ctx.fillStyle = '#ffe9a8';
+    ctx.fillText('نحن هنا', bx, by + 74);
+    ctx.restore();
+  }
+}
+
+function drawPanel(t) {
+  const p = easeOut(prog(t, 3.9, 0.6));
+  const y0 = MAP_H - 30 + (1 - p) * 760;
+  // panel base
+  ctx.save();
+  const g = ctx.createLinearGradient(0, y0, 0, H);
+  g.addColorStop(0, '#111a2c'); g.addColorStop(1, '#0a101c');
+  rr(0, y0, W, H - y0 + 40, 44); ctx.fillStyle = g; ctx.fill();
+  ctx.fillStyle = '#ffc93c'; rr(W / 2 - 60, y0 + 18, 120, 7, 4); ctx.fill();
+  const row = (i) => easeOut(prog(t, 4.25 + i * 0.18, 0.45));
+  const lineIn = (i, fn) => { const a = row(i); if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.translate((1 - a) * -40, 0); fn(); ctx.restore(); };
+  ctx.textAlign = 'right';
+  lineIn(0, () => {
+    ctx.font = '800 46px Cairo'; ctx.fillStyle = '#ffc93c';
+    ctx.fillText('مواعيد الدوام', W - 70, y0 + 108);
+    ctx.font = '600 30px Cairo'; ctx.fillStyle = '#9fb0d0';
+    ctx.textAlign = 'left'; ctx.fillText('جميع أيام الأسبوع', 70, y0 + 106); ctx.textAlign = 'right';
+  });
+  const card = (i, y, label, value, accent) => lineIn(i, () => {
+    rr(60, y, W - 120, 92, 22); ctx.fillStyle = 'rgba(255,255,255,.045)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = accent; rr(W - 72, y + 20, 8, 52, 4); ctx.fill();
+    ctx.font = '700 34px Cairo'; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'right';
+    ctx.fillText(label, W - 96, y + 58);
+    ctx.font = '800 36px Cairo'; ctx.fillStyle = accent; ctx.textAlign = 'left';
+    ctx.fillText(value, 92, y + 59); ctx.textAlign = 'right';
+  });
+  card(1, y0 + 140, 'الفترة الصباحية', '8 صباحًا – 12 ظهرًا', '#ffd75e');
+  card(2, y0 + 246, 'الفترة المسائية', '4 عصرًا – 10 ليلًا', '#7fb2ff');
+  card(3, y0 + 352, 'يوم الجمعة', 'من 4 عصرًا فقط', '#ff9a5a');
+  lineIn(4, () => {
+    const y = y0 + 478, bw = W - 120;
+    rr(60, y, bw, 120, 30);
+    const gg = ctx.createLinearGradient(60, 0, 60 + bw, 0); gg.addColorStop(0, '#f0a81c'); gg.addColorStop(1, '#ffdb6e');
+    ctx.fillStyle = gg; ctx.shadowColor = 'rgba(255,201,60,.45)'; ctx.shadowBlur = 30; ctx.fill(); ctx.shadowBlur = 0;
+    // phone glyph
+    ctx.save(); ctx.translate(W - 130, y + 60); ctx.rotate(-0.5);
+    ctx.fillStyle = '#1a1206'; rr(-14, -26, 28, 52, 9); ctx.fill(); ctx.fillStyle = '#ffd75e'; rr(-9, -18, 18, 30, 3); ctx.fill();
+    ctx.restore();
+    ctx.font = '700 32px Cairo'; ctx.fillStyle = '#3a2706'; ctx.textAlign = 'right';
+    ctx.fillText('للتواصل', W - 175, y + 72);
+    ctx.font = '900 62px Cairo'; ctx.fillStyle = '#1a1206'; ctx.textAlign = 'left';
+    ctx.direction = 'ltr'; ctx.fillText('772 520 590', 100, y + 82); ctx.direction = 'rtl';
+  });
+  ctx.restore();
+}
+
+// ---------- frame ----------
+function render(t) {
+  ctx.direction = 'rtl';
+  ctx.fillStyle = '#070c16'; ctx.fillRect(0, 0, W, H);
+
+  // camera: gentle push-in, then zoom toward the shop
+  const z1 = easeInOut(prog(t, 0, 2.6)), z2 = easeInOut(prog(t, 2.5, 1.3));
+  const scale = 1.0 + 0.04 * z1 + 0.12 * z2;
+  const fx = 540 + (SHOP.x - 10 - 540) * z2, fy = 640 + (SHOP.y - 200 - 640) * z2;
+  const panelP = easeOut(prog(t, 3.9, 0.6));
+  const viewCY = 960 - 260 * z2;
+
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+  ctx.translate(540, viewCY); ctx.scale(scale, scale); ctx.translate(-fx, -fy);
+  ctx.globalAlpha = easeOut(prog(t, 0, 0.5));
+
+  // blocks
+  BLOCKS.forEach(b => {
+    const a = easeOut(prog(t, 0.05 + b.s * 0.5, 0.4));
+    if (a <= 0) return;
+    ctx.globalAlpha = a;
+    rr(b.x, b.y, b.w, b.h, 7); ctx.fillStyle = b.s > .85 ? '#16213a' : '#101a2d'; ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  drawRoads(t);
+  drawZones(t);
+  drawRoundabout(t);
+  drawRoute(t);
+  drawLandmarks(t);
+  drawShop(t);
+  ctx.restore();
+
+  // vignette
+  const vg = ctx.createRadialGradient(540, 900, 400, 540, 900, 1250);
+  vg.addColorStop(0, 'rgba(7,12,22,0)'); vg.addColorStop(1, 'rgba(7,12,22,.75)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  const tb = ctx.createLinearGradient(0, 0, 0, 270);
+  tb.addColorStop(0, 'rgba(7,12,22,.97)'); tb.addColorStop(.7, 'rgba(7,12,22,.9)'); tb.addColorStop(1, 'rgba(7,12,22,0)');
+  ctx.fillStyle = tb; ctx.fillRect(0, 0, W, 270);
+
+  // top title
+  const tp = easeOut(prog(t, 0.2, 0.6));
+  ctx.save(); ctx.globalAlpha = tp; ctx.textAlign = 'center';
+  ctx.font = '800 50px Cairo'; ctx.fillStyle = '#ffffff';
+  ctx.fillText('كيف توصل لمحل سكاف؟', 540, 120 - (1 - tp) * 20);
+  ctx.font = '600 28px Cairo'; ctx.fillStyle = '#9fb0d0';
+  ctx.fillText('بجوار جولة البط – قرب بوابة كلية الطب', 540, 170 - (1 - tp) * 20);
+  ctx.restore();
+
+  drawPanel(t);
+}
+window.render = render;
+window.ready = document.fonts.load('700 40px Cairo').then(() => document.fonts.load('900 40px Cairo')).then(() => document.fonts.ready);
+</script>
+</body>
+</html>
