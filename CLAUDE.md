@@ -8,7 +8,7 @@
 ## How work runs
 There are no custom agents (removed 2026-12-17). The main session does the work itself, using the skills below.
 - **Simple message** (question, short reply, confirmation) → answer directly. No skills, no file reading, no re-checking earlier steps.
-- **Standard task** → load the one matching skill from the routing table and do it.
+- **Standard task** → load the matching skill from the routing table and do it.
 - **Significant task** → `intelligent-discovery` skill → short plan → work → `quality-control` self-review.
 - **Risky task** (publish, send, spend, delete, change accounts/settings) → plan + explicit user approval first.
 **Standing authorization:** load the matching skill without waiting for the user to name it.
@@ -16,16 +16,56 @@ Launch a built-in subagent only when the user asks for one.
 If a skill in the table is not loaded in the session, read it from `my-skills/1-skills/*/<skill>/SKILL.md` in this
 repo when it is checked out; otherwise say it is missing.
 
-## Routing
-| Request | Skill |
-|---|---|
-| Marketing strategy, campaign, launch | `marketing-workflow` |
-| Video, motion graphic, ad, storyboard | `video-production` |
-| Facebook / Instagram / X / web research | `social-platform-research` |
-| Missing capability, new skill/tool | `github-skill-scout` |
-| Model choice, external AI opinion (Gemini, GPT) | `multi-model-delegation` |
-| Long or multi-session work, resume | `project-handoff` |
-| Review before delivery | `quality-control` |
+## Routing: pick the skill yourself
+The user writes plain Arabic, often by voice, and does not know skill names or English. **Never ask them to name a skill,
+plugin or tool, and never tell them to type a command.** Before each task (not simple messages):
+1. Work out the goal behind the words and match it by meaning to the table, not by exact keywords.
+2. Load the **lead** skill with the Skill tool, then only the helpers this task needs. One request may need two rows.
+3. In one short Arabic line, say what you are using and why. Then do the work.
+4. No row fits → check the session's skill list, then `~/.claude/skill-library/INDEX.md` (specialist skills; read the
+   `SKILL.md` it points to), then connected tools through ToolSearch. Still nothing → `github-skill-scout`.
+5. A skill or tool is missing in this session → use the next best one and say so.
+
+**The lead skill in this table is always the first skill loaded.** This is the user's explicit instruction and overrides the
+`using-superpowers` start-up text: never load `superpowers:brainstorming` for design, identity, websites, content, marketing
+or video. The lead skill and `intelligent-discovery` already cover questions. `superpowers:*` is only for software bugs and code.
+
+| The user wants (Arabic examples) | Lead | Helpers, only if needed |
+|---|---|---|
+| Any video, reel, ad, motion (فيديو، ريلز، موشن، إعلان، برومو) | `video-production` | `motion-graphics-sound-design`, `video-sfx:video-sfx`, `remotion:remotion-best-practices`; web page or app promo: `video-shotcraft:video-shotcraft` |
+| History, map or geography video (تاريخ، خريطة، دول) | `map-history-video` + `historical-video-standards` | `remotion:remotion-maps` |
+| AI-generated shot or its prompt (برومت فيديو، لقطة) | `veo-3.2-prompter` or `seedance-2.0-prompter` | ElevenLabs video tools |
+| 3D model or rig (مجسم، شخصية، تحريك عظام) | `3d-modeling-topology`, `3d-character-rigging` | library: `blender-*`, `threejs-*` |
+| Understand or copy the style of a video (حلل الفيديو، نفس الستايل) | `watch-video:watch-video` | `motion-templates:motion-templates` |
+| Voiceover, dialect, sound levels (صوت، لهجة، معلق، مؤثرات) | ElevenLabs tools | `ffmpeg-llm:ffmpeg-command`, `video-sfx:video-sfx` |
+| Turn speech into text (فرّغ، استخرج النص) | YTPuller tools for YouTube, WhisperAI tools for files | |
+| Cut, compress, convert, merge media (قص، صغّر، حوّل) | `ffmpeg-llm:ffmpeg-command` | |
+| Image, poster, post design (صورة، بوستر، تصميم) | `image` | `image-generation:image-generation`, `canvas-design` |
+| Visual identity (هوية بصرية، شعار، ألوان) | `canvas-design` | `product-marketing`, `vectorlab-ux-skills:colour-palette` |
+| Website, page or app screen (موقع، صفحة، واجهة) | `frontend-design` | `vectorlab-ux-skills:ux-audit`, `cro` |
+| Marketing plan or campaign (خطة تسويق، حملة، إطلاق) | `marketing-workflow` | `marketing-plan`, `launch`, `offers`, `marketing-ideas` |
+| Paid ads (إعلان ممول، ميزانية إعلانات) | `ads` | `ad-creative`, `conversion-tracking` |
+| Posts, captions, content calendar (بوست، وصف، كابشن، هاشتاق) | `social` | `content-strategy`, `humanizer:humanizer` |
+| Instagram messages and comments (رسائل، تعليقات) | `instagram:inbox` | |
+| Write or improve copy or a script (اكتب، حسّن النص، سكريبت) | `copywriting`; existing text: `copy-editing` | `humanizer:humanizer` |
+| Prices and offers (سعر، باقة، عرض، خصم) | `pricing`, `offers` | `marketing-psychology:price-framing` |
+| Why people do not buy or respond (ليش ما يشترون) | `marketing-psychology:behavior-diagnosis` | `cro`, `customer-research` |
+| Competitors (منافس، قارن) | `competitor-profiling` | `reverse-engineer-marketing`, `social-platform-research` |
+| Research (ابحث، دوّر، معلومات) | `anthropic-skills:deep-research`; social media: `social-platform-research` | |
+| Google ranking (سيو، يطلع في قوقل) | `seo-audit` | library: `ai-seo`, `schema`, `site-architecture` |
+| WhatsApp or SMS marketing (واتساب، رسائل) | `sms` | |
+| Word, PDF, slides, Excel (ملف، عرض، جدول) | `anthropic-skills:docx`, `pdf`, `pptx`, `xlsx` | |
+| Something is broken (خطأ، ما يشتغل) | `superpowers:systematic-debugging` | |
+| Find or add a tool (أداة، مهارة، بلجن) | `github-skill-scout` | `multi-model-delegation` for other AI models |
+| Continue old work (كمّل، وين وصلنا) | `project-handoff` | |
+
+After the work: `quality-control` before delivering anything significant. Arabic text inside a video or web page → check it
+with the Harakah tools when connected.
+
+**When skills conflict, this file wins:**
+- `sfx-maker` and other sound synthesis: do not use; real recorded sounds only.
+- `video-production` leads every video, even when another video skill says it is the default.
+- `brand-guidelines` is Anthropic's own brand, not the user's or a client's.
 
 Component list: `~/.claude/MANIFEST.md`. Live state: `~/.claude/reports/`.
 

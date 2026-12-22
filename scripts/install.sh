@@ -19,13 +19,22 @@ done
 find my-skills/1-skills -mindepth 2 -maxdepth 2 -type d | while read -r d; do
   n="$(basename "$d")"
   if grep -qxF "${d#my-skills/1-skills/}" my-skills/provided-by-claude.txt; then continue; fi
+  root=skills
+  if grep -qxF "${d#my-skills/1-skills/}" my-skills/library.txt; then root=skill-library; fi
   find "$d" -type f | while read -r f; do
-    t="skills/$n/${f#"$d"/}"
+    t="$root/$n/${f#"$d"/}"
     if [ -e "$DST/$t" ] && ! cmp -s "$f" "$DST/$t"; then
       mkdir -p "$BK/$(dirname "$t")"; cp -a "$DST/$t" "$BK/$t"
     fi
     mkdir -p "$DST/$(dirname "$t")"; cp -a "$f" "$DST/$t"
   done
 done
+# Index of the specialist skills, read on demand.
+{
+  echo "# Specialist skills. Read the SKILL.md of the one that fits the task."
+  for f in "$DST"/skill-library/*/SKILL.md; do
+    echo "- $f: $(grep -m1 '^description:' "$f" | cut -d' ' -f2- | cut -c1-260)"
+  done
+} > "$DST/skill-library/INDEX.md"
 chmod +x "$DST/skills/multi-model-delegation/scripts/ask-gemini.sh" 2>/dev/null || true
 echo "claude-config installed: $(find my-skills/1-skills -mindepth 2 -maxdepth 2 -type d | wc -l) skills in my-skills ($(grep -vc "^#" my-skills/provided-by-claude.txt) already provided by Claude, not reinstalled)"

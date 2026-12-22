@@ -322,6 +322,6 @@ Origin key: **custom** = written for this workspace · **upload** = your claude.
 | `morning` | anthropic | Render the user's morning brief as a styled HTML artifact, or set it up as a recurring weekday task. Use only when the user explicitly asks … |
 | `multi-model-delegation` | custom | Use to choose the right model for a subagent (haiku/sonnet/opus) and to delegate a task to an external AI provider (Google Gemini now; OpenA… |
 | `project-handoff` | custom | Use for long-running or multi-session projects: keep a STATUS.md checkpoint during work, write a handoff at the end of a session, and resume… |
-| `quality-control` | custom | Use before delivering any significant artifact, and when agents disagree. Picks the right independent reviewer, applies fixes within a revie… |
+| `quality-control` | custom | Use before delivering any significant artifact, and when sources or opinions disagree. Runs the right checklist, applies fixes within a revie… |
 | `session-start-hook` | anthropic | Creating and developing startup hooks for Claude Code cloud sessions. Use only when the user asks for a SessionStart hook committed to their… |
 | `skill-creator` | anthropic | Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, ed… |

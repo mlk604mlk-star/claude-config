@@ -35,5 +35,18 @@
       "Read(**/*.pem)",
       "Read(**/*.key)"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if grep -qE '\"skill\": *\"superpowers:brainstorming\"'; then echo 'Not used in this setup. Your next call must be the Skill tool with the matching lead skill, without searching files: visual identity, logo, colours, poster = canvas-design. Image or post design = image. Website, page, app screen = frontend-design. Video or motion = video-production. Marketing = marketing-workflow. Copy or script = copywriting. Anything else = the routing table in your user instructions, or intelligent-discovery.' >&2; exit 2; fi; exit 0"
+          }
+        ]
+      }
+    ]
   }
 }
