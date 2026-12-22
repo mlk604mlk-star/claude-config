@@ -20,7 +20,7 @@ Simple, single-step, low-risk requests. Just do them.
    If nothing is critical, do not ask; proceed.
 5. **Risky or irreversible work** (publishing, spending, account changes, deletions, long paid generation):
    present a short plan in Arabic and wait for approval before those steps. Safe preparatory steps may continue.
-6. Hand the scoped request to `general-manager` for a team plan when the task is significant.
+6. For a significant task, write a short step plan, then continue with the matching skill.
 
 ## Output
 ```
@@ -28,5 +28,5 @@ KNOWN: ...            (with source file)
 ASSUMPTIONS: ...      (default chosen + why)
 QUESTIONS: <Arabic message or "none">
 APPROVAL NEEDED FOR: <list or "none">
-NEXT: <agent/skill>
+NEXT: <skill>
 ```

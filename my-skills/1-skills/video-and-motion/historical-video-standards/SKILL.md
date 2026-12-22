@@ -13,7 +13,7 @@ default, this skill wins. When it conflicts with the user's explicit instruction
 - Verify every fact, date, number and quotation that the narration states, against reliable sources:
   academic histories, university or museum publications, encyclopaedias with named editors (Britannica),
   primary sources in reputable editions, and official statistics (World Bank, UN, Maddison Project).
-  Use the `deep-research` skill or the `source-verification-analyst` agent for anything that carries the story.
+  Use the `deep-research` skill for anything that carries the story.
 - Keep `facts.md` in the project. One line per claim: the claim, the source (title, author or publisher, URL,
   access date), and a status of `VERIFIED` (two independent reliable sources agree), `SINGLE-SOURCE`,
   `DISPUTED` (give the sides), or `NOT FOUND`.

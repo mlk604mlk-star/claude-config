@@ -8,8 +8,7 @@ description: Use when a task needs a capability (skill, plugin, MCP server, CLI)
 1. **Check installed first**: `~/.claude/reports/installed-skills.md`, the session's skill list, `SearchPlugins`.
 2. **Search by task** (not generic names): `gh search repos "<task words> claude skill"`, `gh search code "<task>" --filename SKILL.md`,
    official directories (Anthropic skills/plugins, MCP registry via `SearchMcpRegistry`). Public repos clone via the git proxy.
-3. **Vet** with the `github-skill-scout` agent (clone to scratch, read every script/hook). Have
-   `security-permission-reviewer` review anything that runs code, adds hooks/MCP, or sends data out.
+3. **Vet** (clone to scratch, read every script/hook). Look hardest at anything that runs code, adds hooks/MCP, or sends data out.
 4. **Present** at most 3 options in Arabic: what it does, risk, permissions, data shared, cost. Wait for approval.
 5. **Install** (approved only): plugin → `/plugin install`; skill → copy folder to `~/.claude/skills/<name>/`;
    MCP → `claude mcp add` with least scope. Back up any file you overwrite to `~/.claude/backups/<timestamp>/`.

@@ -5,7 +5,7 @@ description: Use inside video-production for professional 2D/2.5D motion graphic
 
 # Motion Graphics & Sound Design
 
-This skill is a specialist layer called by `video-production`. It does not replace the director, storyboard, production operator or final QA agents. Keep the workflow lean: choose only techniques and tools that improve this brief.
+This skill is a specialist layer called by `video-production`. It does not replace its brief, storyboard or final checks. Keep the workflow lean: choose only techniques and tools that improve this brief.
 
 ## 1. Creative intent before technique
 

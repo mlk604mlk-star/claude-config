@@ -7,7 +7,7 @@ DST="$HOME/.claude"
 BK="$DST/backups/$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$DST"
 cd "$SRC"
-find CLAUDE.md settings.json MANIFEST.md agents projects -type f | while read -r f; do
+find CLAUDE.md settings.json MANIFEST.md projects -type f | while read -r f; do
   if [ -e "$DST/$f" ] && ! cmp -s "$f" "$DST/$f"; then
     mkdir -p "$BK/$(dirname "$f")"; cp -a "$DST/$f" "$BK/$f"
   fi
@@ -28,4 +28,4 @@ find my-skills/1-skills -mindepth 2 -maxdepth 2 -type d | while read -r d; do
   done
 done
 chmod +x "$DST/skills/multi-model-delegation/scripts/ask-gemini.sh" 2>/dev/null || true
-echo "claude-config installed: $(ls "$DST/agents" | wc -l) agents, $(find my-skills/1-skills -mindepth 2 -maxdepth 2 -type d | wc -l) skills in my-skills ($(grep -vc "^#" my-skills/provided-by-claude.txt) already provided by Claude, not reinstalled)"
+echo "claude-config installed: $(find my-skills/1-skills -mindepth 2 -maxdepth 2 -type d | wc -l) skills in my-skills ($(grep -vc "^#" my-skills/provided-by-claude.txt) already provided by Claude, not reinstalled)"

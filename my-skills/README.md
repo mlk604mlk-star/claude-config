@@ -40,7 +40,7 @@ Origin key: **custom** = written for this workspace · **upload** = your claude.
 | `remotion-upgrade` | plugin | Upgrade Remotion, and related packages |
 | `sfx-maker` | upload | Generate original sound effects (whoosh, pop, click, tick, ding, impact, riser) as WAV files for motion graphics and ads. Use when a video n… |
 | `video` | library | When the user wants to create video with AI tools or code, or asks which approach to use (screen recording, AI avatar, generated, or templat… |
-| `video-production` | custom | Use when the user asks for a video, motion graphic, advertisement or storyboard. Runs the video team (director, message reviewer, scriptwrit… |
+| `video-production` | custom | Use when the user asks for a video, motion graphic, advertisement or storyboard. Brief, approved script and voice sample, ready-made assets, checked render, phone copy. |
 | `video-sfx` | upload | Default sound-effects skill for every video the user asks for (promo, explainer, reel, screencast, HyperFrames, Remotion, After Effects, Pre… |
 | `video-shotcraft` | plugin | Create cinematic product videos from shot recipe cards, a validated template, and code/audio assets (Remotion + real page screenshots + 2.5D… |
 | `watch-video` | plugin | Make Claude "watch" a video — local file, public URL (yt-dlp), or Jira attachment (fully automated when an Atlassian API token is configured… |

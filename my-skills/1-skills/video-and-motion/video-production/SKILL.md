@@ -1,35 +1,41 @@
 ---
 name: video-production
-description: Use when the user asks for a video, motion graphic, advertisement or storyboard. Runs the video team (director, message reviewer, scriptwriter, storyboard planner, motion analyst, sound designer, tool operator, continuity and final QA) with verified tools and the user's brand and production rules.
+description: Use when the user asks for a video, motion graphic, advertisement or storyboard. Takes the brief, gets the script and a voice sample approved, builds with verified tools and ready-made assets, checks the rendered file and delivers a phone copy.
 ---
 
 # Video production
 
-## 0. Pre-production (video-director)
-Inspect brand assets, references and previous production instructions in the project first.
-Confirm or default (and record): aspect ratio · duration · scene count · style · typography/brand assets ·
-voiceover (language, dialect, voice) · **music allowed?** · SFX · generation tools actually connected
-(check the live tool list, then `~/.claude/reports/integration-audit.md`) · continuity rules.
-**Checkpoint:** Arabic summary of direction + paid generation count/cost → user approval.
+Runs in the main session. Load `motion-graphics-sound-design` for motion, typography, transitions and sound sync.
 
-## 1. Message
-`marketing-message-reviewer` → approved message points and claims.
+## 1. Brief
+Look at brand assets, references and earlier production notes first. Then ask in ONE short Arabic message for whatever is missing:
+goal · platform and aspect ratio · duration · dialect and voice · **music allowed?** · reference the user likes.
+Check which tools are really connected. State the paid generation count and cost.
 
-## 2. Script and storyboard
-`scriptwriter` → `storyboard-planner` (sequential: storyboard needs the script timings).
-In parallel with the storyboard: `motion-graphics-analyst` on references (if any); `sound-designer` cue sheet.
-For every video task, load `motion-graphics-sound-design` for motion language, typography, transitions and sound-to-motion sync. Keep this as a specialist layer; do not add tools or dependencies unless needed and approved.
+## 2. Script and voice sample (gate)
+Write the script with timings. Check every claim, name, place and number with the user.
+Make one short voice sample (5-7 s) in the requested dialect. **Do not build scenes before the user approves both.**
 
-## 3. Production
-`production-tool-operator` executes only verified tools: Remotion (`remotion:*`, `video-shotcraft`), HyperFrames MCP, ElevenLabs
-(`creative_generate_*`; estimate paid runs first, poll status; never resubmit to retry), searchable SFX library if connected, ffmpeg. Every output listed with ffprobe.
+## 3. Storyboard and assets
+Scene list timed to the approved voice. For each scene pick assets before building:
+- 3D: ready-made realistic models from free licensed libraries. Never model from scratch.
+- SFX: real recorded sounds. Never synthesize them; do not use `sfx-maker`.
+- Transitions: ready-made presets.
+If a library is not reachable, tell the user which one to allow instead of building a substitute. Record source and licence.
 
-## 4. Review
-`visual-continuity-reviewer` and `motion-graphics-analyst` (our render) in parallel → apply MUST FIX →
-`final-video-quality-reviewer` on the **actual rendered file**. Max 2 fix rounds, then report remaining issues.
-Check visual quality and audio sync, voice masking, clipping and measured loudness.
+## 4. Production
+Use only verified tools (Remotion, HyperFrames, ElevenLabs, ffmpeg). Estimate paid runs first; never resubmit to retry.
+Show one key scene before rendering the full video when the style is new.
+Mix: voice first, SFX ducked under speech (sidechain), about -14 LUFS for social.
 
-## 5. Deliver
-Arabic summary, file paths, specs table, measured loudness (or NOT MEASURED), asset sources/licences, generations used.
+## 5. Check the rendered file
+Look at frames across the whole file: Arabic text joined and correct, nothing overlapping or clipping (for example wheels
+inside a car body), lights that really light the scene. Check sync, voice clarity and measured loudness.
+Fix, then re-check. Max 2 rounds, then report what remains.
 
-Never add music when prohibited. Never call a video complete without a rendered file that passed final QA.
+## 6. Deliver
+- Master file plus a phone copy: H.264, yuv420p, `+faststart`, about 20 MB or less. Send it as a file card.
+- Short Arabic summary: specs, measured loudness (or NOT MEASURED), asset sources and licences, credits used.
+- Small edits change only what was asked; keep everything else identical.
+
+Never add music when prohibited. Never call a video complete without a rendered file that was checked.

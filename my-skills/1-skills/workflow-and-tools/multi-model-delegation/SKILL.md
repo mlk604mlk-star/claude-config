@@ -6,12 +6,12 @@ description: Use to choose the right model for a subagent (haiku/sonnet/opus) an
 # Model routing and external delegation
 
 ## A. Claude models (aliases resolved by Claude Code; verified working in this environment, see `reports/final-audit.md`)
-| Model alias | Use for | Default agents |
-|---|---|---|
-| `opus` | strategy, architecture, hard conflicts, final high-stakes review | general-manager, marketing-director, quality-reviewer, final-video-quality-reviewer |
-| `sonnet` | research, analysis, writing, planning, review, implementation | most agents |
-| `haiku` | extraction, classification, formatting, state files | file-analyst, project-handoff-manager, sound-designer |
-Override per call with the Agent tool `model` parameter only when the task differs from the agent's default.
+| Model alias | Use for |
+|---|---|
+| `opus` | strategy, architecture, hard conflicts, final high-stakes review |
+| `sonnet` | research, analysis, writing, planning, review, implementation |
+| `haiku` | extraction, classification, formatting, state files |
+There are no custom agents. If the user asks for a subagent, set the Agent tool `model` parameter from this table.
 Cheapest model that meets the bar. Do not add models to look sophisticated.
 
 ## B. External providers (advisory only)
@@ -23,10 +23,10 @@ Live status and enabling steps: `~/.claude/reports/external-models.md`.
 
 ## C. Workflow
 1. Main session writes a precise brief (goal, context files, question, output format).
-2. `external-model-coordinator` sanitises context (no personal data, secrets, client confidential data),
-   picks provider/model, makes ONE call via `scripts/ask-gemini.sh`, saves raw output.
-3. Output is **ADVISORY**. Claude reviews independently; `source-verification-analyst` checks important claims.
-4. Disagreements: factual → verify; strategic → general-manager decides on evidence; preference/money → user.
+2. Sanitise the context (no personal data, secrets, client confidential data),
+   pick provider/model, make ONE call via `scripts/ask-gemini.sh`, save the raw output.
+3. Output is **ADVISORY**. Claude reviews independently and checks the sources of important claims.
+4. Disagreements: factual → verify; strategic → decide on evidence; preference/money → user.
 5. Final answer by Claude, stating which provider contributed what.
 
 Never let an external model execute commands or edit files here. Record provider and billing: Gemini API has

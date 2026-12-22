@@ -1,21 +1,21 @@
 ---
 name: quality-control
-description: Use before delivering any significant artifact, and when agents disagree. Picks the right independent reviewer, applies fixes within a review limit, resolves disagreements by evidence, and escalates only preference/money/authority decisions to the user.
+description: Use before delivering any significant artifact, and when sources or opinions disagree. Runs the right checklist, applies fixes within a review limit, resolves disagreements by evidence, and escalates only preference/money/authority decisions to the user.
 ---
 
 # Quality control and disagreement handling
 
-## Reviewer by artifact
-| Artifact | Reviewer |
+## Check by artifact
+| Artifact | Check |
 |---|---|
-| Strategy, plan, copy | `marketing-quality-reviewer` |
-| Video (rendered file) | `final-video-quality-reviewer` (+ `visual-continuity-reviewer`) |
-| Research | `source-verification-analyst`, then `quality-reviewer` |
-| Install/permission change | `security-permission-reviewer` |
-| Anything else / final cross-team check | `quality-reviewer` |
+| Strategy, plan, copy | claims sourced, fits objective and audience, no invented numbers |
+| Video (rendered file) | watch frames of the real file: Arabic text, clipping objects, continuity; voice clear over SFX; measured loudness; specs with ffprobe; phone copy plays |
+| Research | key claims traced to their source; gaps labelled |
+| Install/permission change | what it runs, what it can access, what it sends out |
+This is a self-review. Say so; never call it independent.
 High stakes: add an external opinion via `multi-model-delegation`.
 
-## Every agent's report contains
+## A review records
 Findings · Evidence · Assumptions · Risks · Open questions · Recommendation.
 
 ## Loop limit
@@ -23,11 +23,11 @@ Review → fix MUST FIX → re-review once. Max 2 rounds. Then deliver with rema
 Stop when remaining disagreement does not change the outcome.
 
 ## Disagreements
-1. Ask each side for its evidence (one round).
+1. Collect the evidence for each side.
 2. Classify: factual / strategic / preference.
-3. Factual → `source-verification-analyst` decides by sources.
-4. Strategic → `general-manager` decides on evidence and records why.
+3. Factual → decide by sources.
+4. Strategic → decide on evidence and record why.
 5. Preference, money, business authority, missing private info → ask the user (Arabic, one message).
 
 ## Delivery line
-"Reviewed by <reviewer>: PASS / PASS WITH FIXES. Checked: ... Not checked: ..."
+"Self-review: PASS / PASS WITH FIXES. Checked: ... Not checked: ..."
